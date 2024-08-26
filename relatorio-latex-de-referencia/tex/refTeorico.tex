@@ -1,0 +1,128 @@
+% descrição, vantagens e desvantagens
+
+\section{Linguagens de programação e tecnologias na camada de Aplicação}
+
+Na camada de aplicação de um sistema, as linguagens de programação e tecnologias desempenham um papel fundamental na criação de um ambiente funcional e eficaz. No contexto deste projeto, está sendo desenvolvido um aplicativo, que será dividido em duas partes essenciais: o backend e o frontend.
+
+\subsection{Backend}
+
+O backend assume a responsabilidade de gerenciar as diretrizes de negócios do aplicativo, processando dados, tomando decisões com base em regras predefinidas e facilitando a comunicação entre os diversos componentes. Para este projeto específico, optou-se pelo uso da linguagem de programação Python no desenvolvimento do backend.
+
+Python é reconhecido por sua simplicidade e clareza de código, sendo uma escolha popular no desenvolvimento de aplicações web. Além disso, proporciona uma extensa variedade de bibliotecas e frameworks que aceleram o processo de desenvolvimento de maneira eficaz. No escopo deste projeto, o backend receberá os dados originados do broker MQTT e retransmitirá essas informações conforme necessário para as aplicações clientes. Também será responsável por toda a parte administrativa, como autenticação de usuários e gerenciamento (CRUD) de salas e dispositivos.
+
+Adicionalmente, a implementação do aplicativo empregará o Docker, visando conveniência e reprodutibilidade. O Docker permite a criação de um ambiente de execução isolado e consistente, simplificando tanto a configuração quanto a distribuição do aplicativo. Essa abordagem torna o processo de implantação significativamente mais prático e gerenciável.
+
+% O backend é encarregado de gerenciar as regras de negócio do aplicativo. Esta parte do sistema processa os dados, toma decisões com base nas regras definidas e facilita a comunicação entre os diferentes componentes. No contexto deste projeto, foi escolhida a linguagem de programação Python para desenvolver o backend.
+
+% Python é conhecido por sua simplicidade e clareza de código, sendo uma escolha popular no desenvolvimento de aplicações web. Além disso, oferece uma ampla gama de bibliotecas e frameworks que aceleram o desenvolvimento de forma eficaz. No âmbito deste projeto, o backend receberá os dados provenientes do broker MQTT, responsável pela transmissão de dados entre dispositivos, e aplicará as regras de negócio específicas do aplicativo, retransmitindo essas informações conforme necessário para as aplicações clientes.
+
+% Adicionalmente, a implantação do aplicativo utilizará Docker, visando comodidade e reprodutibilidade. O Docker possibilita a criação de um ambiente de execução isolado e uniforme, simplificando a configuração e a distribuição do aplicativo. Essa abordagem facilita significativamente o processo de deploy, tornando-o mais prático e gerenciável.
+
+
+% O backend é responsável por cuidar das regras de negócio do aplicativo web. Ele é a parte do sistema que processa os dados, toma decisões com base nas regras de negócio e lida com a comunicação entre diferentes componentes. No nosso caso, escolhemos utilizar a linguagem de programação Python para desenvolver o backend.
+
+% Python é conhecido por sua simplicidade e clareza de código, tornando-o uma escolha popular para o desenvolvimento de aplicações web. Além disso, possui uma vasta quantidade de bibliotecas e frameworks que facilitam o desenvolvimento rápido e eficiente. Nesse contexto, o backend será responsável por receber os dados provenientes do broker MQTT (que lida com a transmissão de dados entre dispositivos) e aplicar as regras de negócio definidas para o aplicativo.
+
+
+% Além disso, planejamos implantar nosso aplicativo web usando o Docker por questões de comodidade. O Docker permite criar um ambiente de execução isolado e consistente, simplificando o processo de configuração e distribuição do aplicativo. Essa abordagem torna o deploy mais fácil e gerenciável.
+
+% Para garantir a segurança e a acessibilidade, também utilizaremos o Nginx como servidor web reverso. O Nginx nos permite configurar facilmente o HTTPS, tornando a comunicação com nosso aplicativo mais segura.
+
+\subsection{Frontend}
+
+O frontend, por sua vez, representa a interface de interação dos usuários. É a parte visível do aplicativo, onde os usuários inserem informações, visualizam dados e recebem feedback. No projeto, a decisão optou-se por um aplicativo móvel em vez de um site, devido à necessidade de suporte ao Bluetooth, o que motivou a escolha do framework Flutter, que possibilita o desenvolvimento para as plataformas iOS e Android.
+
+A linguagem Dart, desenvolvida pela Google, é utilizada em conjunto com o Flutter para criar aplicativos web, servidores e móveis. O Flutter se destaca por sua capacidade de construir aplicativos nativos para diferentes plataformas a partir de um único código-fonte, de modo a oferecer uma abordagem eficiente e poderosa para o desenvolvimento de aplicativos multiplataforma.
+
+Dentro do contexto deste projeto, o frontend não apenas apresenta informações de maneira amigável e acessível, mas também notifica os usuários sobre possíveis alterações no estado das salas. Essa abordagem assegura uma comunicação direta com os dispositivos móveis dos usuários, proporcionando uma experiência completa e integrada.
+
+
+% O frontend, por sua vez, representa a interface de interação dos usuários. É a parte visível do aplicativo, onde os usuários inserem informações, visualizam dados e recebem feedback. No projeto, foi escolhida a utilização de Dart em conjunto com o framework Flutter para o desenvolvimento do frontend.
+
+% O Dart é uma linguagem de programação desenvolvida pela Google, projetada para criar aplicativos web, servidores e aplicativos móveis. O Flutter se destaca por sua capacidade de construir aplicativos nativos para iOS, Android e web a partir de um único código-fonte. A aplicação do Dart em conjunto com o framework Flutter oferece uma abordagem eficiente e poderosa para o desenvolvimento de aplicativos multiplataforma. Sua sintaxe limpa, hot reload, ampla variedade de widgets e suporte da comunidade tornam essa combinação uma escolha ótima escolha para criar aplicativos móveis e web de alta qualidade de maneira eficaz e produtiva.
+
+% Além disso, no contexto do projeto, o frontend também assume a responsabilidade de notificar os usuários por meio dos dispositivos móveis, aproveitando as tecnologias disponíveis nos aplicativos. Isso garante que o frontend não apenas apresente informações de maneira amigável e acessível, mas também estabeleça uma comunicação direta com os dispositivos móveis dos usuários, proporcionando uma experiência completa e integrada.
+
+% O frontend, por sua vez, representa a interface com a qual os usuários interagem. É a parte visível do aplicativo, onde os usuários inserem informações, visualizam dados e recebem feedback. No nosso projeto, optamos por utilizar JavaScript em conjunto com o framework Vue.js para o desenvolvimento do frontend.
+
+% JavaScript desempenha um papel crucial na criação de experiências de usuário dinâmicas e responsivas em aplicações web. O Vue.js, um framework JavaScript progressivo, simplifica o processo de desenvolvimento do frontend, fornecendo ferramentas eficazes para criar interfaces de usuário interativas.
+
+% Além disso, no âmbito do nosso projeto, o frontend também será encarregado de notificar fisicamente os usuários por meio dos aplicativos móveis, aproveitando as tecnologias disponíveis nos navegadores. Dessa forma, o frontend não apenas apresentará informações de forma amigável e acessível, mas também garantirá a comunicação direta com os dispositivos móveis dos usuários, oferecendo uma experiência completa e integrada.
+
+\section{Ferramenta do servidor de armazenamento}
+
+O PostgreSQL foi escolhido como o servidor de armazenamento para este projeto devido à sua robustez e segurança. O PostgreSQL é um sistema de gerenciamento de banco de dados relacional (RDBMS) de código aberto amplamente reconhecido por sua confiabilidade, desempenho e recursos avançados.
+
+Além disso, a opção por implementar o PostgreSQL usando o Docker simplifica o processo de configuração do servidor de banco de dados, tornando-o tão fácil quanto alternativas como o SQLite. O uso do Docker permite criar e configurar um ambiente PostgreSQL consistente e isolado para nosso aplicativo, tornando o processo de configuração e manutenção mais eficiente e flexível.
+
+\section{Ferramenta do servidor de broker}
+
+O protocolo escolhido para a transmissão de dados pelo broker é o MQTT, devido à compatibilidade do seu modelo de comunicação com os requisitos do projeto e à sua adequação às limitações, especialmente de hardware, por ele impostas.
+
+No modelo utilizado pelo MQTT, os \textit{publishers} enviam informações de tópicos de dados aos \textit{subscribers} que estão interessados nesses tópicos. Neste projeto, os dispositivos embarcados (ESP32) atuam como \textit{publishers}, enviando as informações obtidas dos sensores de ruído, enquanto o backend na nuvem age como \textit{subscriber}. O MQTT, devido à sua natureza leve e baixo overhead, é a escolha ideal para lidar com essa situação.
+
+Outro aspecto a ser considerado é que o MQTT oferece três níveis de qualidade de serviço (\textit{QoS} - Quality of Service). No nível 0, o transmissor da mensagem a envia uma única vez e não espera uma confirmação de recebimento, priorizando a eficiência, mesmo que isso possa resultar em alguma perda de dados. Como os dados dos sensores têm alta frequência e a perda de dados individuais não é altamente prejudicial, o nível 0 será o utilizado.
+
+Dessa forma, a ferramenta do servidor de broker escolhido para este projeto será o Eclipse Mosquitto, pois implementa o protocolo MQTT e simplifica o processo de desenvolvimento.
+
+\section{Ferramentas do firmware da ESP32}
+
+\subsection{Bibliotecas}
+A escolha da biblioteca \textit{WiFiClientSecure.h} foi fundamentada para estabelecer a conexão da ESP32 à rede Wi-Fi, possibilitando a comunicação com o servidor broker. Para a execução dessa comunicação através do protocolo MQTT, optou-se pela utilização da biblioteca \textit{PubSubClient.h}. Além disso, as bibliotecas \textit{BLE2902.h}, \textit{BLEDevice.h}, \textit{BLEServer.h} e \textit{BLEUtils.h} foram selecionadas para viabilizar a comunicação via Bluetooth com o smartphone do usuário. Essa interação permitirá a configuração da rede Wi-Fi à qual a ESP32 deverá se conectar, bem como a escolha da sala que será monitorada.
+
+\subsection{PlatformIO}
+
+
+Para o desenvolvimento do software embarcado, optamos pela extensão PlatformIO no VSCode, em substituição à ferramenta ArduínoIDE. Esta extensão, além de oferecer as funções básicas presentes na IDE padrão, tais como o gerenciamento de bibliotecas/dependências, comunicação com os dispositivos conectados e uso do monitor serial, destaca-se por permitir a modularização do código em C++. Essa capacidade facilita a organização do código em diversos arquivos \texttt{.cpp} e \texttt{.h}, proporcionando uma estrutura mais clara e manutenível.
+
+Além disso, o PlatformIO oferece a vantagem de possibilitar a utilização de tabelas de partições customizadas no ambiente embarcado, um aspecto crucial à presente aplicação, visto que que as bibliotecas de WiFi e Bluetooth não cabiam simultaneamente na tabela padrão, demandando uma abordagem personalizada.
+
+Ao suportar diversos frameworks, incluindo o Arduino e o ESP-IDF, ministrado em sala, o PlatformIO oferece flexibilidade para a escolha de ferramentas de acordo com as necessidades do projeto. Embora o framework ESP-IDF seja mais robusto e abrangente para aplicações IoT, a simplicidade do framework Arduino torna-o mais adequado para o escopo deste projeto de curto prazo, considerando a menor curva de aprendizado.
+
+Assim, a decisão de utilizar o PlatformIO em conjunto com o framework Arduino foi fundamentada na busca por eficiência e praticidade durante o desenvolvimento do software embarcado.
+
+\subsection{Wokwi}
+\label{sec-desc-wokwi}
+
+Optou-se por utilizar um emulador de hardware durante o desenvolvimento do firmware para a ESP32. Essa escolha é vantajosa, pois acelera o processo de desenvolvimento e minimiza potenciais erros associados à camada física do hardware. O emulador escolhido para essa finalidade foi o Wokwi, destacando-se pela sua facilidade de utilização e pela disponibilidade gratuita. Dois pontos importantes que contribuíram para a praticidade de sua utilização foram o suporte nativo à funcionalidade de Wi-Fi da ESP32 e a existência de uma extensão para o VSCode, tornando trivial conectar o resultado da compilação do PlatformIO à entrada do firmware do Wokwi.
+
+Adicionalmente, o PlatformIO permitiu a criação de diferentes modos de compilação, um para a simulação e outro para o hardware real. Dessa forma, códigos como o do sensor de ruído puderam utilizar uma implementação \textit{mock} na simulação, possibilitando focar nos testes mais importantes, como a conexão com o Wi-Fi e com o broker MQTT. Essa abordagem contribuiu para uma maior eficiência no desenvolvimento, permitindo a validação de funcionalidades cruciais sem a necessidade de interação direta com o hardware real em estágios iniciais do processo.
+
+% O protocolo selecionado para a transmissão de dados através do broker é o MQTT, uma escolha que se baseia na compatibilidade do seu modelo de comunicação com os requisitos do projeto e na sua adequação às limitações do mesmo.
+
+% No modelo adotado pelo MQTT, os \textit{publishers} enviam informações de tópicos de dados aos \textit{subscribers} que têm interesse nesses tópicos. Neste projeto, os sensores de ruído atuam como \textit{publishers}, enquanto o servidor de armazenamento na nuvem age como \textit{subscriber}. Além disso, o servidor do broker deve operar em uma plataforma com recursos limitados, como uma ESP32, o que exige baixo consumo de energia e eficiência de recursos de rede. O MQTT, devido à sua natureza leve e baixo overhead, é a escolha ideal para lidar com essa situação.
+
+% Outro aspecto a ser considerado é que o MQTT oferece três níveis de qualidade de serviço (\textit{QoS} - Quality of Service). No nível 0, o transmissor da mensagem envia-a uma única vez e não aguarda uma confirmação de recebimento, priorizando a eficiência, mesmo que isso possa resultar em alguma perda de dados. Como os dados dos sensores têm alta frequência e a perda de dados individuais não é altamente prejudicial, o nível 0 será o nível utilizado neste projeto.
+
+% Portanto, a ferramenta de servidor de broker escolhida para este projeto será o Eclipse Mosquitto, uma vez que ele implementa o protocolo MQTT e simplifica o processo de desenvolvimento.
+
+
+% O protocolo escolhido para a trasmissão dos dados pelo broker foi MQTT, visto que seu modelo de comunicação é compativel com esse projeto e as limitações desse projeto são acomodadas por esse protocolo.
+
+% % e as limitações do protocolo são de pouca importância para o projeto. 
+
+% De fato, no modelo utilizado pelo MQTT, \textit{publishers} enviam informações de dado tópico aos \textit{subscribers} que estão interessados nesses tópicos. Nesse projeto, os sensores de ruído são \textit{publishers} e o servidor de armazenamento na nuvem é \textit{subscriber}. Além disso, o servidor de broker deve operar um uma \textit{ESP32}, ou seja, possui pouca capacidade da rede e o consumo de energia deve ser baixo. Como o protocolo MQTT foi desenvolvido para ser leve, com um \textit{overhead} pequeno, é ideal para lidar com essa situação. 
+
+% % Contudo, uma das limitações do protocolo MQTT é a falta de sergurança. O sistema desse projeto pode ser explorado para ativação inoportunamente e constante do \textit{buzzer}, perturbando o ambiente. Porém.......
+
+% Ainda, existem três níveis de qualidade de serviço, ou QoS (\textit{Quality of Service}), no MQTT. No nível 0, o transmissor da mensagem a envia uma única vez e não espera uma confirmação de recebimento, portando possui a melhor eficiência a custo da possível perda de alguns dados. Como os dados dos sensores tem alta frequência e a perda de dados individuais não é muito prejudicial, esse será o nível utilizado.
+
+% Posto isso, a ferramenta do servidor de broker utilizado será Eclipse Mosquitto, pois implementa o protocolo MQTT e facilita o desenvolvimento.
+
+
+
+
+\section{Tecnologias e técnicas de segurança que serão estudadas}
+
+As medidas de segurança implementadas para garantir a comunicação segura entre os sensores e a nuvem incluem autenticação, autorização e a utilização do protocolo TLS (\textit{Transport Layer Security}). 
+
+O método de autenticação adotado envolve o uso dos campos Client ID, nome de usuário e senha dentro do protocolo MQTT. A política de autorização é aplicada por meio de uma Lista de Controle de Acesso (ACL - \textit{Access Control List}).
+
+Embora o MQTT, por padrão, utilize apenas o protocolo TCP para comunicação, uma abordagem mais segura é a incorporação do TLS. É importante observar que o uso do TLS pode resultar em um aumento no consumo de largura de banda durante o processo de \textit{handshake}, que ocorre no estabelecimento da conexão. No entanto, é relevante destacar que, neste projeto, as conexões são de longa duração. Portanto, o custo adicional associado ao uso do TLS é amortizado ao longo do tempo, contribuindo para a robustez e segurança do sistema.
+
+\section{Protocol Buffers}
+
+
+O Protocol Buffers (\textit{protobuf}) é um formato de serialização de dados desenvolvido pelo Google que oferece uma maneira eficiente e flexível de estruturar e transmitir informações entre sistemas heterogêneos. A principal vantagem do \textit{protobuf} em relação a outros formatos de serialização, como JSON e XML, reside na sua eficiência em termos de tamanho e velocidade de processamento. Isso se deve à sua capacidade de gerar representações binárias compactas e à definição explícita de esquemas de dados, permitindo uma serialização e deserialização eficientes. Tal característica o torna menos custoso computacionalmente que as alternativas citadas, ponto decisivo quando se trata da ESP32.
+
+Ao contrário de formatos mais verbosos, o \textit{protobuf} utiliza arquivos de descrição de mensagens (.proto) para definir a estrutura dos dados. Esses arquivos descrevem os tipos de mensagens, seus campos e a relação entre eles. A flexibilidade do \textit{protobuf} é evidente na capacidade de adicionar campos ou modificar esquemas sem quebrar a compatibilidade com versões anteriores, facilitando a evolução de sistemas ao longo do tempo. Essa característica torna o \textit{protobuf} particularmente útil em ambientes onde a interoperabilidade e a escalabilidade são essenciais, como neste projeto, razão pela qual foi utilizado.

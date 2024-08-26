@@ -1,0 +1,63 @@
+\documentclass[brazilian]{packages/icmc}
+
+\usepackage{rotating}           % Usado para rotacionar o texto
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage{minted}
+\usepackage{float}
+\usepackage[all,knot,arc,import,poly]{xy}   % Pacote para desenhos gráficos
+\usepackage{gensymb}
+\usepackage{cleveref} % pacote para as citações de seções ficarem com a inicial maiúscula usando \Cref
+\usepackage{natbib}
+% Este pacote pode conflitar com outros pacotes gráficos como o ``pictex''
+% Então é necessário usar apenas um dos pacotes conflitantes
+\usepackage{graphicx}
+\usepackage{float}
+
+\titulo{Monitoramento de ruído em salas}
+\autor[]{
+Allan Garcia Cavalcante e Silva\break
+Bruna Gongora Baricatti\break
+Eduarda Fritzen Neumann\break
+Vinícius Stroebel Bertelle}
+\curso{Computação}
+\area{Sistemas Distribuídos}
+\orientador[Professor:]{Dr.}{Júlio Cezar Estrella}
+\data{20}{11}{2023}
+
+\incluilistadefiguras
+% \incluilistadetabelas
+% \incluilistadequadros
+% \incluilistadealgoritmos
+% \incluilistadecodigos
+% \incluilistadesiglas
+% \incluilistadesimbolos
+
+\begin{document}
+\textual
+
+\chapter{Introdução}
+\input{tex/introducao}
+
+\chapter{Referencial teórico}
+\input{tex/refTeorico}
+
+\chapter{Desenvolvimento}
+\input{tex/desenvolvimento}
+
+\chapter{Experimentos}
+\input{tex/experimentos}
+
+\chapter{Implantação}
+\input{tex/implantacao}
+
+\chapter{Conclusões}
+\input{tex/conclusao}
+
+\bookmarksetup{startatroot}
+\postextual
+
+\chapter{Referências}
+\input{tex/referencia}
+
+\end{document}

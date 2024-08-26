@@ -1,0 +1,722 @@
+\section{Identificação dos requisitos}
+Para o desenvolvimento de um sistema de monitoramento de ruído utilizando \textit{IoT} é de suma importância apresentar os requisitos funcionais e não funcionais do sistema. O sistema proposto tem como objetivo medir os níveis de ruído em ambientes internos. A definição clara desses requisitos é fundamental para o sucesso do projeto.
+
+\subsection{Requisitos Funcionais}
+\begin{itemize}
+    \item O sistema deve ser capaz de medir os níveis de ruído em intervalos regulares.
+    \item O sistema deve armazenar os dados de ruído medidos com PostgreSQL.
+    \item Deve haver a capacidade de exibir os dados de ruído em tempo real na interface de usuário desenvolvida em Dart em conjunto com o framework Flutter.
+\end{itemize}
+
+\subsection{Requisitos Não Funcionais}
+O sistema deve ser capaz de medir o ruído e atualizar os dados de ocupação das salas em tempo real, mantendo uma latência mínima de exibição de informações em tempo real que não deve exceder 2 segundos. No que se refere à segurança, é imperativo que os dados de medição de ruído e ocupação sejam protegidos pelo protocolo TLS durante a transmissão e armazenamento, assegurando a confidencialidade das informações. Além disso, é essencial que exista autenticação e autorização adequadas para acessar tanto os dados quanto o sistema.
+
+A arquitetura atual do sistema não demanda uma preocupação significativa com escalabilidade, uma vez que suporta apenas um processo de backend, um de banco de dados e um de broker MQTT, não prevendo a expansão para múltiplos processos simultâneos nesses componentes.
+
+
+\section{Análise e Desenho de Sistema}
+
+\subsection{Descrição de Diagrama} 
+
+O Diagrama de Atividades delineia o fluxo operacional de um sistema integrado para monitoramento de ruído, com o intuito de oferecer uma visão abrangente do estado do ambiente em tempo real.
+
+\begin{figure}[H]
+\centering
+\caption{Diagrama de Atividades criado no Draw.io.}
+\includegraphics[width=1\textwidth]{images/aaaaaaaa.png}
+\caption*{\textbf{Fonte:} Autores.}
+\end{figure}
+
+O diagrama é divido em 5 partes, com um fluxo de informação da direita para a esquerda. Em seguida temos uma breve descrição de cada uma dessas divisões.
+
+\textbf{Sensores:} Estrategicamente posicionados nas salas, os sensores capturam dados relacionados ao nível de ruído. Essas informações são a base para a análise subsequente.
+
+\textbf{Broker de Comunicação:} Como ponto central, o broker facilita a comunicação entre os sensores e os demais elementos do sistema, garantindo uma troca eficiente e segura de dados.
+
+\textbf{Servidor Python:} Responsável pelo processamento e análise dos dados brutos provenientes dos sensores, o backend salva esses dados no banco e os retransmite para os clientes ativos.
+
+\textbf{Banco de Dados:} Os resultados processados são armazenados de maneira organizada em um banco de dados, permitindo o acesso a históricos de ocupação e níveis de ruído para análises posteriores.
+
+\textbf{Aplicativo da IoT:} A interface de usuário final, o aplicativo da IoT, proporciona uma representação visual e intuitiva dos dados. Usuários têm acesso em tempo real aos padrões de ocupação e níveis de ruído, possibilitando decisões informadas.
+
+
+\subsection{Modelo de Banco de Dados}
+O sistema de monitoramento de ruído de salas utiliza um banco de dados relacional para armazenar informações cruciais. A tabela \texttt{User} armazena dados básicos do usuário, como ID, e-mail e senha criptografada. A tabela \texttt{Room} representa as salas criadas por usuários, incluindo informações como ID, criador e nome da sala. A tabela \texttt{RoomSubscription} registra as assinaturas de usuários em salas específicas. A tabela \texttt{Device} gerencia informações sobre os dispositivos associados às salas. Por fim, a tabela \texttt{NoiseMeasurement} armazena medições de ruído realizadas por dispositivos em salas, incluindo o valor do ruído, data de criação e referências às salas e dispositivos correspondentes. O banco de dados descrito anteriormente está apresentado em seguida.
+
+ 
+\begin{minted}[fontsize=\small]{sql}
+
+CREATE TABLE "User" (
+       id SERIAL NOT NULL, 
+       email VARCHAR NOT NULL, 
+       hashed_password VARCHAR NOT NULL, 
+       PRIMARY KEY (id)
+);
+
+CREATE TABLE "Room" (
+       id SERIAL NOT NULL, 
+       creator_id INTEGER NOT NULL, 
+       name VARCHAR NOT NULL, 
+       PRIMARY KEY (id), 
+       FOREIGN KEY(creator_id) REFERENCES "User" (id)
+)
+
+CREATE TABLE "RoomSubscription" (
+       id SERIAL NOT NULL, 
+       room_id INTEGER NOT NULL, 
+       user_id INTEGER NOT NULL, 
+       PRIMARY KEY (id), 
+       FOREIGN KEY(room_id) REFERENCES "Room" (id), 
+       FOREIGN KEY(user_id) REFERENCES "User" (id)
+)
+
+CREATE TABLE "Device" (
+       id SERIAL NOT NULL, 
+       room_id INTEGER, 
+       name VARCHAR NOT NULL, 
+       active BOOLEAN NOT NULL, 
+       PRIMARY KEY (id), 
+       FOREIGN KEY(room_id) REFERENCES "Room" (id)
+)
+
+CREATE TABLE "NoiseMeasurement" (
+       id SERIAL NOT NULL, 
+       noise_value FLOAT NOT NULL, 
+       created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT now() NOT NULL, 
+       room_id INTEGER NOT NULL, 
+       device_id INTEGER NOT NULL, 
+       PRIMARY KEY (id), 
+       FOREIGN KEY(room_id) REFERENCES "Room" (id), 
+       FOREIGN KEY(device_id) REFERENCES "Device" (id)
+)
+
+\end{minted}
+
+\subsection{Desenho da Arquitetura do Sistema}
+Neste desenho, apresentamos a arquitetura geral do sistema \textit{IoT} que implementamos para coletar, processar e transmitir dados de sensores em tempo real. A arquitetura é composta por vários componentes interconectados que trabalham juntos para fornecer funcionalidade completa.
+
+\begin{figure}[H]
+\centering
+\caption{Desenho da Arquitetura do Sistema criado no Draw.io.}
+\includegraphics[width=0.8\textwidth]{images/diagrama.png}
+\caption*{\textbf{Fonte:} Slides da Disciplina.}
+\end{figure}
+
+A ilustração da arquitetura do sistema \textit{IoT} criado para o monitoramento de ruídos das salas descreve a maneira como os dispositivos sensores de ruídos se conectam à nuvem por meio de \textit{gateways IoT}. Através desta arquitetura, podemos coletar dados relevantes de sensores de ruído em tempo real, processá-los e apresentá-los de maneira acessível aos usuários finais. Através de um design bem planejado e da incorporação das melhores práticas de \textit{IoT}, essa arquitetura pode ser implementada para atender as necessidades estipuladas no projeto, ou seja, o monitoramento de ruídos.
+
+
+
+
+\subsection{Desenho das interfaces de usuário GUI}
+
+O aplicativo desenvolvido através do framework Flutter surge como uma solução eficiente para a gestão de ambientes, proporcionando aos usuários uma experiência intuitiva e funcional. Em seguida estão descritos as telas do aplicativo e suas funcionalidades.
+
+\textbf{Tela de Login}
+
+Ao iniciar o aplicativo, os usuários são recebidos por uma tela de login segura e intuitiva. Nesse tela o usuário pode logar com uma conta já existente ou criar uma nova conta. As credenciais de acesso garantem a proteção das informações pessoais, assegurando que apenas usuários autorizados possam explorar as funcionalidades avançadas oferecidas pela aplicação.
+
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/tela_login.jpg}
+  \captionof{figure}{Tela de login.}
+  \label{fig:test1}
+\end{minipage}%
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/tela_criar_conta.jpg}
+  \captionof{figure}{Tela de signup.}
+  \label{fig:test2}
+\end{minipage}
+\end{figure}
+
+\textbf{Telas Principais}
+
+Após o login bem-sucedido, os usuários são direcionados para duas telas principais: "Rooms" e "Setup Device".
+
+\textbf{Rooms}
+
+Na tela de "Rooms", os usuários têm a opção de adicionar novos ambientes ou se inscrever em salas já existentes. Esta funcionalidade permite uma personalização completa, adaptando o aplicativo às necessidades específicas de cada usuário. As salas podem ser nomeadas e configuradas de acordo com a preferência do usuário.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/creat_room.jpg}
+  \captionof{figure}{Criação de uma sala.}
+  \label{fig:test1}
+\end{minipage}%
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/rooms.jpg}
+  \captionof{figure}{Salas do usuário.}
+  \label{fig:test2}
+\end{minipage}
+\end{figure}
+
+
+A tela de "Setup Device" oferece aos usuários a capacidade de configurar e monitorar dispositivos associados a cada sala. Um destaque especial é a integração com dispositivos ESP-32 equipados com sensores de ruídos. Essa funcionalidade permite que os usuários monitorem os níveis de ruído em tempo real em suas salas, proporcionando insights valiosos sobre a qualidade do ambiente.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/setup_inicio.jpg}
+  \captionof{figure}{Dispositivos disponíveis para configuração.}
+  \label{fig:test1}
+\end{minipage}%
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/cricao_sensor.jpg}
+  \captionof{figure}{Notificação de disponibilidade do dispositivo de uma sala inscrita.}
+  \label{fig:test2}
+\end{minipage}
+\end{figure}
+
+
+Ao selecionar a opção de "Setup Devices", os usuários podem adicionar dispositivos ESP-32 à sua conta. A interface simplificada guia os usuários durante o processo de configuração, tornando-o acessível mesmo para aqueles com pouca experiência técnica. Uma vez configurados, os dispositivos ESP-32 se integram automaticamente a sala selecionada, permitindo um monitoramento eficiente dos níveis de ruído.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/escolher_sensor.jpg}
+  \captionof{figure}{Dispositivos de uma sala.}
+  \label{fig:test1}
+\end{minipage}%
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/grafico_ruido.jpg}
+  \captionof{figure}{Visualização da medida dos sensor em tempo real.}
+  \label{fig:test2}
+\end{minipage}
+\end{figure}
+
+\section{Implementação}
+\subsection{Firmware da ESP32}
+
+Ao ser ligada à energia, a ESP32 define a taxa de transmissão, configura o Bluetooth, define o pino 35 como a entrada do sensor de ruído e inicializa o nome da ESP32, que será usado nas mensagens para o servidor broker, como o identificador universal do dispositivo configurado em fábrica, através da função \texttt{setup}.
+
+\begin{minted}[fontsize=\small]{cpp}
+void setup() {
+    Serial.begin(115200);
+
+    setupBLE();
+    pinMode(soundPin, INPUT);
+
+    strcpy(message.device_name, Config::ESP_UNIQUE_ID);
+}
+\end{minted}
+
+A cada iteração da execução, caso já não esteja conectada ao Wi-fi ou ao servidor broker, tenta conectar-se, em seguida realiza a medida do sensor e a publica no tópico correspondente.
+
+\begin{minted}[fontsize=\small]{cpp}
+void loop() {
+    if (!ConfigManager::instance.setupConnections(client, wifiClient)) {
+        delay(500);
+        return;
+    }
+    client.loop();
+
+    float calculated_value = 0;
+
+    int n = 10;
+    for (int i = 0; i < n; i++) {
+        calculated_value += get_noise_voltage();
+        delay(150 / n);
+    }
+
+    calculated_value /= n;
+    message.noise_value = calculated_value;
+
+    if (publishMqttMessage(client, MQTT_MEASUREMENT_TOPIC, message)) {
+        Serial.println(message.noise_value);
+    } else {
+        Serial.println("Error while sending message.");
+    }
+}
+\end{minted}
+
+\subsubsection{Leitura do ruído}
+
+Para fazer a leitura do sensor de ruído analógico, utiliza-se a função \texttt{get\_noise\_voltage}. A informação enviada pelo sensor é a tensão atual registrada, que deve diminuir com ruídos mais intensos. A sensibilidade do sensor pode ser calibrada no próprio equipamento por meio de uma chave, portanto esses valores não podem ser convertidos para valores absolutos, porém podem ser analisados em Volts e Decibéis, sendo a taxa de conversão $5/1023$. Como a informação é coletada com uma frequência determinada, para não perder uma informação que indicaria uma elevação no nível de ruído, cada medição toma o menor valor medido no tempo de 10 operações. Caso o código esteja sendo simulado por meio da ferramenta Wokwi, são gerados valores para serem enviados, já que tal plataforma não simula o sensor de ruído.
+
+\begin{minted}[fontsize=\small]{cpp}
+int cnt = 0;
+float get_noise_voltage() {
+    if (SIMULATION) {
+        return (cnt++) % 15;
+    }
+
+    float minim = analogRead(soundPin);
+    float curr;
+    for (int i = 0; i < 10; i++) {
+        curr = analogRead(soundPin);
+        minim = minim < curr ? minim : curr;
+    }
+    minim *= (5.0 / 1023.0);
+    return minim;
+}
+\end{minted}
+
+Nas linhas iniciais, nota-se um \texttt{if (SIMULATION)}. Ele se relaciona à configuração de ambientes descrita na seção \ref{sec-desc-wokwi}: quando em modo simulado, a implementação da função é extremamente simples, servindo apenas para testar outro componente, como a conexão com o broker.
+
+\subsubsection{Conexão Bluetooth Low Energy}
+
+A função \texttt{setupBLE} configura a conexão Bluetooth para a ESP32. Inicializa o dispositivo Bluetooth, estabelece um servidor para lidar com as interações Bluetooth, e cria um serviço, ou seja, uma coleção de características. Dentro desse serviço, é configurada uma única característica, um recipiente de dados que armazena uma única peça de informação, que pode ser tanto lida quanto escrita. Esta característica serve como um recipiente para armazenar informações específicas. Após a configuração, o serviço é iniciado e o servidor torna-se visível para conexões Bluetooth, aguardando a conexão de um cliente.
+
+\begin{minted}[fontsize=\small]{cpp}
+void setupBLE() {
+    BLEDevice::init(Config::ESP_UNIQUE_ID);
+
+    pServer = BLEDevice::createServer();
+    pServer->setCallbacks(new ServerCallbacks());
+    
+    pService = pServer->createService(Config::BLE_SERVICE_UUID);
+    
+    pCharacteristic = pService->createCharacteristic(
+        Config::BLE_CHARACTERISTIC_UUID,
+        BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);
+    pCharacteristic->addDescriptor(new BLE2902());
+    pCharacteristic->setCallbacks(new CharacteristicCallbacks());
+    
+    pService->start();
+    pServer->getAdvertising()->start();
+    Serial.println("Waiting for a BLE client connection...");
+}
+\end{minted}
+
+A chamada \textit{callback} abaixo descrita implementa a recepção das mensagens provinda do aplicativo Flutter, conforme explicado com detalhes na seção \ref{sec-desc-ble-flutter}.
+
+\begin{minted}[fontsize=\small]{cpp}
+class CharacteristicCallbacks : public BLECharacteristicCallbacks {
+    void onWrite(BLECharacteristic *pCharacteristic) {
+        std::string value = pCharacteristic->getValue();
+        size_t receivedDataLength = value.size() - 1;
+
+        if (bufferSize + receivedDataLength > BUFFER_MAX_SIZE) {
+            Serial.println("Message too long");
+            return;
+        }
+
+        memcpy(buffer + bufferSize, value.c_str() + 1, receivedDataLength);
+        bufferSize += receivedDataLength;
+
+        if (value[0]) {
+            return;
+        }
+
+        ConfigManager::instance.setData(buffer, bufferSize);
+        bufferSize = 0;
+    }
+};
+\end{minted}
+
+\subsubsection{Configuração do Wi-fi}
+
+A classe \texttt{ConfigManager}, por meio das flags \texttt{first\_set}, que representa se as configurações de conexão já foram recebidas pelo menos uma vez, e \texttt{up\_to\_date}, que representa se a conexão atual é aquela configurada, administra a mudança das configurações de conexão, recebidas por Bluetooth pela chamada da função \texttt{setData}. Desse modo, a função \texttt{connectToWifi} é chamada a cada iteração do loop principal da ESP32.
+
+\begin{minted}[fontsize=\small]{cpp}
+void ConfigManager::setData(uint8_t *buffer, size_t bufferSize) {
+    pb_istream_t stream = pb_istream_from_buffer(buffer, bufferSize);
+    if (!pb_decode(&stream, ESPConfig_fields, &data)) {
+        Serial.println("Error while decoding config from BLE.");
+    }
+
+    first_set = true;
+    up_to_date = false;
+
+    Serial.println("Configuration set!");
+}
+
+bool ConfigManager::connectToWifi(WiFiClientSecure &client) {
+    if (!first_set) {
+        Serial.println("Missing configuration.");
+        delay(500);
+        return false;
+    }
+
+    if (up_to_date && isWifiConnected()) {
+        return true;
+    }
+
+    ::connectToWifi(client, data.wifiSsid, data.wifiPassword);
+    up_to_date = true;
+    return true;
+}
+\end{minted}
+
+\subsubsection{Conexões Wi-fi e broker MQTT}
+
+Ao tentar se conectar ao Wi-fi, são feitas 10 tentativas consecutivas com intervalos de 1 segundo. Caso nenhuma dessas obtenha sucesso, após 5 segundos o processo se repete. Após a conexão ser estabelecida, o certificado CA, explicado em detalhes na seção \ref{subsubsection:tls}, é associado à conexão. 
+
+\begin{minted}[fontsize=\small]{cpp}
+boolean tryToConnectToWifi(const char *ssid, const char *password) {
+    for (int i = 0; i < 10; i++) {
+        if (isWifiConnected()) {
+            return true;
+        }
+        Serial.print(".");
+        delay(1000);
+    }
+    return false;
+}
+
+bool connectToWifi(WiFiClientSecure &client, const char *ssid,
+                   const char *password) {
+    while (true) {
+        Serial.print("[WiFi] Trying to connect to ");
+        Serial.print(ssid);
+        Serial.print('.');
+
+        WiFi.mode(WIFI_STA); // Optional
+        WiFi.begin(ssid, password);
+
+        if (tryToConnectToWifi(ssid, password)) {
+            break;
+        }
+
+        Serial.print("\n[WiFi] Error while connecting to ");
+        Serial.print(ssid);
+        Serial.println(". Trying again in 5 seconds.");
+        delay(5000);
+    }
+
+    Serial.print("\n[WiFi] Connected to ");
+    Serial.print(ssid);
+    Serial.println('.');
+
+    Serial.println("[WiFi] Setting up CA certificate.");
+    client.setCACert(Config::CA_CERTIFICATE);
+    Serial.println("[WiFi] CA certificate set.");
+
+    return true;
+}
+\end{minted}
+
+% \subsubsection{Setar constantes}
+% % falar de script embedded/scripts/
+
+\subsection{Eclipse Mosquitto}
+
+\subsubsection{Configurações gerais}
+Para conectar-se ao servidor broker, o usuário deve possuir uma senha cadastrada no arquivo de senhas. Além disso, devido ao uso de segurança TLS, deve possuir um certificado assinado. Isso foi configurado no arquivo \texttt{mosquitto.conf}:
+
+\begin{minted}[fontsize=\small]{sh}
+allow_anonymous false
+password_file /mosquitto/config/password_file
+
+listener 1883 0.0.0.0
+persistence true
+persistence_location /mosquitto/data/
+log_type all
+log_dest stdout
+
+cafile /mosquitto/certs/ca.crt
+certfile /mosquitto/certs/server.crt
+keyfile /mosquitto/certs/server.key
+require_certificate false
+tls_version tlsv1.2
+\end{minted}
+
+\subsubsection{Adicionar novo usuário}
+
+O arquivo de senhas, \texttt{password\_file}, é criado pelo commando \texttt{mosquitto\_passwd}, utilizando o usuário e a senha configurados nas variáveis de ambiente \texttt{\$MOSQUITTO\_USER} e \texttt{\$MOSQUITTO\_PASSWORD}. Portanto, o script abaixo se encarrega de adicionar um novo usuário e senha no arquivo.
+
+\begin{minted}[fontsize=\small]{sh}
+#!/bin/bash
+
+PASSWORD_FILE=/mosquitto/config/password_file
+
+docker compose run --rm broker sh -c "
+touch $PASSWORD_FILE
+chown root $PASSWORD_FILE
+chgrp root $PASSWORD_FILE
+chmod 0700 $PASSWORD_FILE
+mosquitto_passwd -H sha512 -b "$PASSWORD_FILE" "\$MOSQUITTO_USER" "\$MOSQUITTO_PASSWORD"
+"   
+\end{minted}
+
+\subsubsection{Segurança TLS}
+\label{subsubsection:tls}
+Para usar a validação por TLS, usou-se o script abaixo. Primeiramente, é gerada uma chave CA (\textit{certificate authority}) de 2048 bits, encriptografada usando o algoritmo triplo DES, que é salva no arquivo \texttt{ca.key} e um certificado CA associado a essa chave, com validade de 5 anos (1826 dias), que é salvo no arquivo \texttt{ca.crt}. A chave e o certificado CA serão usados para assinar o certificado do servidor e verificar essa assinatura. Em seguida, gera-se a chave privada do servidor, de 2048 bits, que é salva no arquivo \texttt{server.key} e uma solicitação de assinatura de certificado associada à chave do servidor. Finalmente, assina-se o certificado do servidor com a chave CA, e essa assinatura pode ser verificada usando o certificado CA.
+
+\begin{minted}[fontsize=\small]{sh}
+openssl genrsa -des3 -out $CERT_PATH/ca.key 2048
+
+openssl req -new -x509 -out $CERT_PATH/ca.crt -key $CERT_PATH/ca.key 
+-config $OPENSSL_CONFIG_FILE -days 1826
+
+openssl genrsa -out $CERT_PATH/server.key 2048
+
+openssl req -new -out $CERT_PATH/server.csr -key $CERT_PATH/server.key 
+-config $OPENSSL_CONFIG_FILE
+
+openssl x509 -req -in $CERT_PATH/server.csr -CA $CERT_PATH/ca.crt 
+-CAkey $CERT_PATH/ca.key -CAcreateserial -out $CERT_PATH/server.crt 
+-days 360
+\end{minted}
+
+\subsubsection{Tópicos}
+\label{subsubsection:topicos}
+
+O broker abrange três tópicos: \textit{startup}, \textit{shutdown} e \textit{noise}. O tópico \textit{startup} é empregado para registrar uma ESP32 no sistema, recebendo duas informações por mensagem: \textit{name} (identificador único de fábrica da ESP32) e \textit{id} (o ID da sala monitorada pela ESP32). O canal \textit{shutdown} é utilizado para indicar quando uma ESP32 é desligada, isto é, ao ser desconectada da fonte de energia, a última mensagem do dispositivo é enviada para esse tópico, contendo apenas o \textit{name}. O tópico \textit{noise} é destinado à comunicação frequente do nível de ruído detectado. Sua mensagem consiste em dois campos: \textit{name} e \textit{noise\_value}, um valor de ponto flutuante representando o nível de ruído em decibéis.
+
+\subsection{Backend em Python}
+A comunicação entre o container do Eclipse Mosquitto, continer do PostgreSQL e o aplicativo é feita através da linguagem Python.
+        
+\subsubsection{Comunicação com o broker}
+A comunicação com o broker é feita através da classe \texttt{MQTTHandler}. Para conexão bem sucedida, seu objeto cliente deve ter o usuário, a senha e o certificado solicitado pelo TLS. A classe \texttt{DeviceCache} é usada para não ser necessária a consulta no banco de dados do id de um dispositivo usado frequentemente.
+
+\begin{minted}[fontsize=\small]{python}
+def __init__(self, user: str, password: str, host: str, port: int):
+    self.client = mqtt.Client()
+    self.logger = create_file_logger(f"log/{__name__}.txt")
+    self.db = SessionLocal()
+    self.device_cache: dict[str, models.Device] = DeviceCache(
+        self.get_or_create_device
+    )
+
+    self.setup(user, password, host, port)
+
+def setup(self, user: str, password: str, host: str, port: int):
+    self.client.on_connect = self.on_connect
+    self.client.on_message = self.on_message
+    self.client.tls_set("./data/certificate.pem")
+    self.client.tls_insecure_set(True)
+    self.client.username_pw_set(user, password)
+    self.client.connect(host, port, 60)
+\end{minted}
+
+Ao se conectar com o servidor broker, é feita a inscrição nos 3 tópicos disponíveis, descritos em \ref{subsubsection:topicos}. Ao receber uma mensagem do broker, é executada uma função assíncrona a depender do tópico da mensagem. Quando o tópico é \textit{noise}, o conteúdo é desembrulhado pelo proto, um objeto \texttt{NoiseMeasurement} é criado com as informações recebidas e adicionado ao banco de dados. Quando o tópico é \textit{startup}, o conteúdo é desembrulhado pelo proto e, caso o id da sala já esteja registrado na base da dados, um objeto representando o dispositivo é criado ou resgatado, a sala associada a ele é atualizada e enviado ao banco de dados. Caso o tópico seja \textit{shutdown}, o conteúdo é desembrulhado pelo proto e um objeto representando o dispositivo é criado ou resgatado, seu status é atualizado e enviado ao banco de dados
+
+\begin{minted}[fontsize=\small]{python}
+async def on_noise_received(self, payload: bytes):
+    message = NoiseMeasurement()
+    message.ParseFromString(payload)
+
+    db_device = self.device_cache[message.device_name]
+    db_noise = models.NoiseMeasurement(
+        noise_value=message.noise_value,
+        room_id=db_device.room_id,
+        device_id=db_device.id,
+    )
+    self.db.add(db_noise)
+    self.db.commit()
+
+    await message_manager.publish(
+        f"noise/{message.device_name}", message.noise_value
+    )
+
+async def on_device_startup(self, payload: bytes):
+    message = ESPSetup()
+    message.ParseFromString(payload)
+
+    db_room = self.db.get(models.Room, message.room_id)
+    if not db_room:
+        return
+
+    db_device = self.get_or_create_device(message.device_name)
+    db_device.room_id = message.room_id
+    db_device.active = True
+    self.db.commit()
+
+    log = f"The device {message.device_name} is now active at room {db_room.name}."
+    self.logger.info(log)
+    await message_manager.publish_to_users(db_device.room_id, log)
+
+async def on_device_shutdown(self, payload: bytes):
+    device_name = payload.decode()
+
+    db_device = self.get_or_create_device(device_name)
+    db_device.active = False
+    self.db.commit()
+
+    log = f"The device {device_name} is now inactive."
+    self.logger.info(log)
+    await message_manager.publish_to_users(db_device.room_id, log)
+\end{minted}
+
+\subsubsection{Comunicação com o banco de dados}
+A comunicação com o banco de dados é feita com o uso da biblioteca \textit{SQLAlchemy}, que utiliza a técnica ORM (\textit{object–relational mapping}), onde os dados de um banco de dados relacional são convertidos para dados na memória heap de um programa e vice-versa. Desse modo, pode-se descrever os modelos utilizados no banco de dados em um script em Python para que depois esse seja, de fato, adicionado ao banco. Um exemplo é com a tabela \textit{Users}.
+
+\begin{minted}[fontsize=\small]{python}
+class User(Base):
+    __tablename__ = "User"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(index=True)
+    hashed_password: Mapped[str]
+
+    created_rooms: Mapped[List["Room"]] = relationship(back_populates="creator")
+\end{minted}
+
+\subsubsection{Comunicação com o aplicativo}
+Antes de poder usar qualquer outra funcionalidade do aplicativo, primeiramente o usuário deve fazer login. Esse é feito por meio de uma chamada HTTP(S), e, quando realizado com sucesso, uma socket é aberta por onde o aplicativo receberá as atualização de disponibilidade ou indisponibilidade de dispositivos em salas no qual está inscrito. Essa socket só será fechada quando o usuário deslogar. Ao selecionar uma sala disponível para visualização, uma nova socket será criada, por onde as dados do nível de ruído em tempo real serão enviados para o aplicativo. Ao sair da página de visualização dessa sala, essa socket será fechada. Portanto, a comunicação do backend com o aplicativo é feita por requisições HTTP e duas sockets.
+
+As rotas disponíveis na API do aplicativo para conexão HTTP são:
+
+\begin{itemize}
+    \item \texttt{POST auth/signup} - Adiciona o usuário no banco de dados;
+    \item \texttt{POST auth/login} - Retorna o token da sessão iniciada;
+    \item \texttt{GET rooms/} - Retorna as salas que o usuário está inscrito;
+    \item \texttt{POST rooms/} - Adiciona a sala no banco de dados;
+    \item \texttt{GET rooms/\{room\_id\}} - Retorna os dispositivos da sala;
+    \item \texttt{POST rooms/\{room\_id\}/subscription} - Inscreve o usuário na sala;
+    \item \texttt{DELETE rooms/\{room\_id\}/subscription} - Desinscreve o usuário na sala;
+    \item \texttt{GET
+/rooms/\{room\_id\}/measurements/\{device\_id\}} - Retorna as medidas históricas do dispositivo na sala indicada.
+\end{itemize}
+
+Abaixo está exemplificada a implementação de \texttt{POST auth/login} e dos \textit{schemas} utilizados.
+
+\begin{minted}[fontsize=\small]{python}
+# Route
+@auth_router.post("/login/", response_model=schemas.UserResponse)
+def login(db: DatabaseSession, user: schemas.UserAuth):
+    user, token = crud.login(db, user)
+    return schemas.UserResponse(token=token, email=user.email, id=user.id)
+
+# Schemas
+class UserAuth(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserResponse(BaseModel):
+    id: int
+    email: str
+    token: str
+
+# Implementation
+def login(db: DatabaseSession, user: schemas.UserAuth):
+    db_user = db.query(models.User).filter_by(email=user.email).first()
+    if not db_user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Email not found."
+        )
+    if not verify_password(user.password, db_user.hashed_password):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Email and password mismatch."
+        )
+    return db_user, create_access_token(TokenData(user_id=db_user.id))
+\end{minted}
+
+Em algumas instâncias, havia maior praticidade em realizar operações no banco de dados diretamente em SQL, sem utilizar as funcionalidades da biblioteca \textit{SQLAlchemy}. Por exemplo, para realizar busca de usuários inscritos em uma sala, a busca foi implementada em SQL e encapsulada pela biblioteca.
+
+\begin{minted}[fontsize=\small]{python}
+def get_subscribed_users(db: DatabaseSession, room_id: int) -> List[models.User]:
+    query = """
+    (
+        select
+            user_.*
+        from
+            "Room" room
+            join "User" user_ on room.creator_id = user_.id
+        where
+            room.id = :room_id
+    )
+    union
+    (
+        select
+            user_.*
+        from
+            "RoomSubscription" sub
+            join "User" user_ on sub.user_id = user_.id
+        where
+            sub.room_id = :room_id
+    );
+    """
+
+    return db.execute(text(query), params={"room_id": room_id}).all()
+\end{minted}
+
+Para a conexão por meio de sockets, uma comunicação análoga a \textit{publisher-subscriber} foi implementada, através da classe \texttt{MessageManager}. Na inicialização, é criado um dicionário para guardar a relação entre um socket e um tópico, portanto adicionar um par socket-tópico a esse dicionário é análogo a inscrever um socket a um tópico, e remover esse par é análogo a desinscrever o socket desse tópico. Desse modo, ao enviar uma mensagem em um tópico, essa mensagem deve ser repassada a todos os sockets inscritos nele. Exemplos dessa implementação estão abaixo.
+
+\begin{minted}[fontsize=\small]{python}
+async def publish(self, topic: str, message: Any):
+    for socket in self.subscribers_by_topic[topic]:
+        await socket.send_json(message)
+
+def subscribe(self, ws: WebSocket, *topics: str):
+    self.logger.info(f"Subscribed {render_ws(ws)} to {topics}")
+    for topic in topics:
+        self.subscribers_by_topic[topic].add(ws)
+\end{minted}
+
+Nesse contexto, o socket utilizado para fazer a atualização da disponibilidade dos dispositivos é implementado da seguinte maneira:
+
+\begin{minted}[fontsize=\small]{python}
+@app.websocket("/ws/user/")
+async def websocket_subscribe_to_device(user: LoggedUserWs, ws: WebSocket):
+    await ws.accept()
+    message_manager.subscribe(ws, f"user/{user.id}")
+    try:
+        while True:
+            await ws.receive_text()
+    except WebSocketDisconnect:
+        message_manager.unsubscribe(ws, f"user/{user.id}")
+\end{minted}
+
+% \subsection{PostgreSQL}
+% Foi-se utilizado o seguinte esquema de banco de dados para armazenar as informações de ruído por sala, em que o ícone de chave indica uma chave primária.
+% \begin{figure}[H]
+% \centering
+% \caption{Esquema do banco de dados.}
+% \label{fig:sql}
+% \includegraphics[width=1\textwidth]{images/sql.png}
+% \caption*{\textbf{Fonte:} Autores.}
+% \end{figure}
+
+\subsection{Aplicativo}
+\label{sec-desc-ble-flutter}
+
+O frontend foi feito no framework Flutter. A seguir estão listadas os principais códigos utilizados para fazer a comunicação entre o aplicativo e a ESP via BLE. O código a seguir é usado para, dado uma lista, por meio de um loop iterar a lista original e criar sub-listas com o tamanho de bloco especificado.
+
+\begin{minted}[fontsize=\small]{Dart}
+List<List<T>> chunk<T>(List<T> list, int chunkSize) {
+  final result = <List<T>>[];
+  for (int start = 0; start < list.length; start += chunkSize) {
+    int end = min(start + chunkSize, list.length);
+    result.add(list.sublist(start, end));
+  }
+  return result;
+}
+\end{minted}
+
+Esse código é utilizado devido à limitação do Bluetooth Low Energy (BLE) na quantidade total de bytes enviados em uma única mensagem. Nesse contexto, é necessário fragmentar uma lista de bytes em várias sub-listas, cada uma com no máximo $N - 1$ bytes, onde $N$ representa o tamanho máximo permitido para uma única mensagem BLE.
+
+Ao enviar esses blocos, um byte adicional atua como indicador: se o primeiro byte for 1, indica que ainda restam blocos a serem recebidos; se for 0, indica que aquele é o último bloco. Essa abordagem permite que a ESP, o dispositivo receptor da mensagem, realize o tratamento adequado. Internamente, a ESP mantém um buffer que é gradualmente preenchido com os blocos recebidos, possibilitando a construção eficiente da mensagem total. Essa estratégia de fragmentação e indicação de blocos simplifica a transmissão e a reconstrução de dados completos.
+
+Abaixo, apresenta-se o código que emprega a ideia supracitada. Inicialmente, cria-se um objeto \textit{protobuf} contendo as informações necessárias. Depois, essa mensagem é serializada para uma lista de bytes, chamada \texttt{data}, que é quebrada em vários chunks. Envia-se, então, cada um desses chunks, contendo o byte inicial conforme descrito. Por meio de testes, notou-se que blocos muito acima de 20 bytes (o valor padrão) ocasionavam em falhas no código embarcado. Por conta disso, manteve-se $N=20$.
+
+% Esse código é utilizado para permitir a comunicação bluetooth, a mesma é feita por chunking de mesmo tamanho, sendo necessário portanto que os dados passem por esse tratamento antes de serem utilizados.
+% A seguir, apresenta-se o código que emprega o código anterior. Nesse contexto, é estabelecida a separação de um 1 à frente dos chunks, que vão do primeiro ao penúltimo, acompanhado por 19 bits de informação. Essa abordagem é adotada devido ao fato de que a ESP-32, ao identificar o primeiro 1, reconhece a existência de um subsequente bloco de dados. No último chunk, é inserido um 0 na posição inicial, indicando à ESP-32 que se trata do último pacote.
+
+\begin{minted}[fontsize=\small]{Dart}
+Future<void> _writeSettings() async {
+  final settings = ESPConfig(
+    wifiSsid: _ssidController.text,
+    wifiPassword: _passwordController.text,
+    roomId: _selectedRoomId,
+  );
+
+  final data = settings.writeToBuffer();
+  final chunks = chunk(data, 19);
+
+  for (int i = 0; i < chunks.length - 1; i++) {
+    await _characteristic!.write([1] + chunks[i]);
+  }
+
+  await _characteristic!.write([0] + chunks.last);
+  print("Finished writing");
+}
+\end{minted}
+
+
+
+
+
+% trafego em termos comp e mais facil do q o jay mais eficientes em termos comp da es
+% A mensagem enviada contém o \texttt{id} da sala, o \texttt{id} do dispositivo e o nível de barulho que foi captado por ele. Esses 3 parâmetros da mensagem são armazenados em variáveis do tipo \texttt{uint32} ou \texttt{int32}, o que possibilita conter até 4.294.967.295 salas, dispositivos e níveis de barulho distintos.
