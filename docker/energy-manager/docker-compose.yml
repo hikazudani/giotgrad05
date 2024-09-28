@@ -19,7 +19,7 @@ services:
     # Pull a Postgres image
     image: postgres:latest
     ports:
-      - 5432
+      - 5432:5432
     # Storage data from db
     volumes:
       - data: /var/lib/postgresql/data
