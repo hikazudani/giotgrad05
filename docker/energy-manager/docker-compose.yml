@@ -5,6 +5,9 @@ services:
     # Array of port mapping (host:container)
     ports:
       - 3000:3000
+    # Should build after having back-end
+    depends_on:
+      - back-end
   
   back-end:
     # Build from SpringBoot Dockerfile
@@ -14,6 +17,9 @@ services:
     environment:
       # Env variable for database database://host/database_name
       DB_URL: postgresql://database/data
+    # Should build after having database
+    depends_on:
+      - database
   
   database:
     # Pull a Postgres image
