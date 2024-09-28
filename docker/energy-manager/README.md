@@ -1,5 +1,5 @@
 > [!NOTE]
-> Para construir as imagens de docker use Docker-Compose:  
+> Para construir as imagens de docker use Docker-Compose
 
 <br/>
 
