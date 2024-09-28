@@ -1,0 +1,29 @@
+services:
+  front-end:
+    # Build from React Dockerfile
+    build: ./front-end
+    # Array of port mapping (host:container)
+    ports:
+      - 3000:3000
+  
+  back-end:
+    # Build from SpringBoot Dockerfile
+    build: ./back-end
+    ports:
+      - 3001:3001
+    environment:
+      # Env variable for database database://host/database_name
+      DB_URL: postgresql://database/data
+  
+  database:
+    # Pull a Postgres image
+    image: postgres:latest
+    ports:
+      - 5432
+    # Storage data from db
+    volumes:
+      - data: /var/lib/postgresql/data
+
+# Declaring volume
+volumes:
+  data:
