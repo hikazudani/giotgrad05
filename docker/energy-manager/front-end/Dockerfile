@@ -8,7 +8,7 @@ RUN npm install
 
 COPY . .
 
-EXPOSE 5173
+EXPOSE 3000
 
 # Using vite to make a Typescript + React project
 CMD ["npm", "run", "dev"]
