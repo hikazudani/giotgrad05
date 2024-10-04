@@ -1,13 +1,16 @@
 FROM openjdk:23-jdk
 
-WORKDIR /springboot/
+# Copy the project to Docker Container
+COPY ./spring-package /springboot/
+
+WORKDIR /springboot/spring-package
 
 # Build the project
 RUN mvn clean && mvn install
 
-# Copy jar file from spring initializer
-COPY ./spring-package/target/*.jar ./gateway-service.jar
+WORKDIR /springboot
 
 EXPOSE 3001
 
-ENTRYPOINT ["java", "-jar", "/springboot/gateway-service.jar"]
+# Run the project
+ENTRYPOINT ["java", "-jar", "./spring-package/target/*.jar"]
