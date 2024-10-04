@@ -1,9 +1,13 @@
-FROM /
+FROM openjdk:23-jdk
 
-COPY / /
+WORKDIR /springboot/
 
-WORKDIR //
+# Build the project
+RUN mvn clean && mvn install
 
-RUN //
+# Copy jar file from spring initializer
+COPY ./spring-package/target/*.jar ./gateway-service.jar
 
-CMD []
+EXPOSE 3001
+
+ENTRYPOINT ["java", "-jar", "/springboot/gateway-service.jar"]
