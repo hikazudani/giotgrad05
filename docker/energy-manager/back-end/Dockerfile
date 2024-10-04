@@ -1,12 +1,16 @@
-FROM openjdk:23-jdk
+FROM openjdk:23-jdk-slim
 
 # Copy the project to Docker Container
-COPY ./spring-package /springboot/
+COPY ./spring-package /springboot/spring-package/
 
+# Location where gradlew file is located
 WORKDIR /springboot/spring-package
 
+# Make gradlew file executable
+RUN chmod +x ./gradlew
+
 # Build the project
-RUN mvn clean && mvn install
+RUN ./gradlew clean build --info --stacktrace
 
 WORKDIR /springboot
 
