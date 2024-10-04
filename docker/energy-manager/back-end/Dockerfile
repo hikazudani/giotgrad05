@@ -10,11 +10,11 @@ WORKDIR /springboot/spring-package
 RUN chmod +x ./gradlew
 
 # Build the project
-RUN ./gradlew clean build --info --stacktrace
+RUN ./gradlew clean build
 
 WORKDIR /springboot
 
 EXPOSE 3001
 
 # Run the project
-ENTRYPOINT ["java", "-jar", "./spring-package/target/*.jar"]
+ENTRYPOINT ["java", "-jar", "./spring-package/build/libs/gateway-service-0.0.1-SNAPSHOT.jar"]
