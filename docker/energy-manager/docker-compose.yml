@@ -26,7 +26,7 @@ services:
       DB_URL: postgresql://database/data
     # Should build after having database
     volumes:
-      - data: /mosquitto/data
+      - mosquitto_data: /mosquitto/data
     depends_on:
       - database
   
@@ -37,8 +37,9 @@ services:
       - 5432:5432
     # Storage data from db
     volumes:
-      - data: /var/lib/postgresql/data
+      - db_data: /var/lib/postgresql/data
 
 # Declaring volume
 volumes:
-  data:
+  db_data:
+  mosquitto_data:
