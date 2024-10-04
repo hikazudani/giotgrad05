@@ -1,8 +1,15 @@
 services:
+  broker:
+    # Build from Eclipse Mosquitto Dockerfile
+    build: ./broker
+    # Array of port mapping (host:container)
+    ports:
+      - 8883:8883
+      - 9001:9001
+
   front-end:
     # Build from React Dockerfile
     build: ./front-end
-    # Array of port mapping (host:container)
     ports:
       - 3000:3000
     # Should build after having back-end
