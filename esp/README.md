@@ -1,0 +1,2 @@
+Para desenvolver e utilizar a ESP32-WROOM foi utilizado o framework PlatformIO através da extensão do VSCode.
+Segue o link do [tutorial utilizado](https://www.youtube.com/watch?v=XLQa1sX9KIk&t=726s&ab_channel=Dave'sGarage)
