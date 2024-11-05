@@ -3,6 +3,18 @@
 
 <br/>
 
+## Gerenciar certificados
+O arquivo `create_certs.sh` gera as chaves e certificados assinados.
+
+Tornar script executável:
+```
+chmod +x create_certs.sh
+```
+Executar:
+```
+sudo ./create_certs.sh
+```
+
 ## Port Mapping:
     front-end: `3000:3000`
     back-end: `3001:3001`
