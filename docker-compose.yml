@@ -4,13 +4,14 @@ services:
     build: ./broker
     # Array of port mapping (host:container)
     ports:
-      - 8883:8883
+      - 5015:5015
       - 9001:9001
     secrets:
       - MQTT_USER
       - MQTT_PASSWORD
     volumes:
       - ./certs:/mosquitto/config/certs
+      - ./data/mosquitto_data:/mosquitto/data
     command: /mosquitto/init.sh
 
   # front-end:
