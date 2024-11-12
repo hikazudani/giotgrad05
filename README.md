@@ -31,8 +31,10 @@ Executar:
 sudo ./create_certs.sh <IP ou Domínio do servidor>
 ```
 ### 2. Construir as imagens de Front e Back sem usar cache e rodar
-`docker compose build --no-cache`
-`docker compose up`
+```
+docker compose build --no-cache
+docker compose up
+```
 
 <br/>
 
