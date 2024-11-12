@@ -19,7 +19,7 @@ COPY init.sh /mosquitto/init.sh
 RUN chmod +x /mosquitto/init.sh
 
 # Default Mosquitto TLS port
-EXPOSE 8883
+EXPOSE 5015
 # Port for Web-Socket
 EXPOSE 9001
 
