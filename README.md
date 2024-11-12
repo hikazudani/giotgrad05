@@ -28,10 +28,11 @@ chmod +x create_certs.sh
 ```
 Executar:
 ```
-sudo ./create_certs.sh
+sudo ./create_certs.sh <IP ou Domínio do servidor>
 ```
-### 2. Construir as imagens de Front e Back sem usar cache e colocar no background
-`docker-compose up --no-cache -d`
+### 2. Construir as imagens de Front e Back sem usar cache e rodar
+`docker compose build --no-cache`
+`docker compose up`
 
 <br/>
 
