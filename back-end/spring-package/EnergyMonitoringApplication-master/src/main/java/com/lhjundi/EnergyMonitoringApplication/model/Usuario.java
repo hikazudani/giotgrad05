@@ -22,8 +22,10 @@ public class Usuario {
     private String nome;
     private String senha;
     private double consumomax;
+    private Boolean ativo;
 
     public Usuario(UsuarioDTO dto) {
+        this.ativo = true;
         this.nome = dto.nome();
         this.senha = dto.senha();
         this.consumomax = dto.consumomax();
@@ -48,5 +50,9 @@ public class Usuario {
 
     public double getConsumomax() {
         return this.consumomax;
+    }
+
+    public void excluir() {
+        this.ativo = false;
     }
 }

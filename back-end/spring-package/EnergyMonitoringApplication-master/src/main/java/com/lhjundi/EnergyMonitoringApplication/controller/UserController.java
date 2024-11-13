@@ -56,4 +56,12 @@ public class UserController {
         return ResponseEntity.ok(new DetailUserDTO(usuario));
     }
 
+    @DeleteMapping("/{id}")
+    @Transactional
+    public ResponseEntity delete(@PathVariable Long id){
+        Usuario usuario = repository.getReferenceById(id);
+        usuario.excluir();
+        return ResponseEntity.noContent().build();
+    }
+
 }
