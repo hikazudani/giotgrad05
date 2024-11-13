@@ -1,13 +1,16 @@
 FROM openjdk:23-jdk-slim
 
+# Install Maven
+RUN apt-get update && apt-get install -y maven
+
 # Copy the project to Docker Container
-COPY ./spring-package /springboot/spring-package
+COPY spring-package /springboot/spring-package
 
 # Location where pom.xml file is located
-WORKDIR /springboot/spring-package
+WORKDIR /springboot/spring-package/EnergyMonitoringApplication-master
 
 # Build Project with Maven
-RUN apt-get update && apt-get install -y maven && mvn clean package -DskipTests
+RUN mvn clean package -DskipTests
 
 WORKDIR /springboot
 
