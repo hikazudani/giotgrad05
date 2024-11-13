@@ -28,7 +28,7 @@ public class UserController {
     public ResponseEntity cadastrar(@RequestBody @Valid UsuarioDTO dto, UriComponentsBuilder uriComponentsBuilder) {
         var usuario = new Usuario(dto);
         repository.save(usuario);
-        var uri = uriComponentsBuilder.path("/consertos/{id}").buildAndExpand(usuario.getId()).toUri();
+        var uri = uriComponentsBuilder.path("/usuarios/{id}").buildAndExpand(usuario.getId()).toUri();
         return ResponseEntity.created(uri).body(new DetailUserDTO(usuario));
     }
 
