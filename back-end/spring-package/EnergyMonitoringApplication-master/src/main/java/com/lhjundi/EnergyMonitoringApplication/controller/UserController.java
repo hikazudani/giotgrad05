@@ -1,19 +1,18 @@
 package com.lhjundi.EnergyMonitoringApplication.controller;
 
-import com.lhjundi.EnergyMonitoringApplication.model.DetailUserDTO;
-import com.lhjundi.EnergyMonitoringApplication.model.UpdateUserDTO;
-import com.lhjundi.EnergyMonitoringApplication.model.Usuario;
-import com.lhjundi.EnergyMonitoringApplication.model.UsuarioDTO;
+import com.lhjundi.EnergyMonitoringApplication.model.*;
 import com.lhjundi.EnergyMonitoringApplication.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -46,6 +45,16 @@ public class UserController {
             return ResponseEntity.ok(new DetailUserDTO(usuario));
         }
         return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping
+    @RequestMapping("relatorios")
+    public ResponseEntity listarUsuariosAtivos(){
+        List<ListUsersDTO> list = repository.findAllByAtivoTrue()
+                .stream()
+                .map(ListUsersDTO::new)
+                .toList();
+        return ResponseEntity.ok(list);
     }
 
     @PutMapping
