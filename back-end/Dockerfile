@@ -1,20 +1,21 @@
 FROM openjdk:23-jdk-slim
 
 # Copy the project to Docker Container
-COPY ./spring-package /springboot/spring-package/
+#COPY ./springboot-package /springboot/springboot-package
 
-# Location where gradlew file is located
-WORKDIR /springboot/spring-package
+COPY ./springboot-package/pom.xml /springboot/springboot-package
 
-# Make gradlew file executable
-RUN chmod +x ./gradlew
+# Location where pom.xml file is located
+WORKDIR /springboot/springboot-package
 
-# Build the project
-RUN ./gradlew clean build
+RUN cat pom.xml
+
+# Build Project with Maven
+#RUN apt-get update && apt-get install -y maven && mvn clean package -DskipTests
 
 WORKDIR /springboot
 
 EXPOSE 3001
 
 # Run the project
-ENTRYPOINT ["java", "-jar", "./spring-package/build/libs/gateway-service-0.0.1-SNAPSHOT.jar"]
+ENTRYPOINT ["java", "-jar", "/springboot/springboot-package/target/gateway-service-0.0.1-SNAPSHOT.jar"]
