@@ -13,7 +13,7 @@ public record UpdateUserDTO(
         @NotBlank
         String senha,
 
-        @NotBlank
-        double consumomax
+        @NotNull
+        Double consumomax
 ) {
 }
