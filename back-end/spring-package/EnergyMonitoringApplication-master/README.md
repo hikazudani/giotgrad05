@@ -1,38 +1,18 @@
-Energy Monitoring Application
+## Endpoints
 
-# PostgreSQL
+### GET
+* /usuarios
+* /usuarios/{id}
+* /usuarios/relatorios
 
-## DDL and DCL Commands
+### POST
+* /usuarios
 
+### PUT
+* /usuarios
 
-
-
-
-```sql
-CREATE USER new_user WITH PASSWORD 'password';
-```
-
-```sql
-ALTER USER new_user CREATEDB;
-```
-
-```sql
-CREATE DATABASE database_name;
-```
-
-
-```sql
-GRANT CONNECT ON DATABASE database_name TO new_user;
-
-```
-
-
-```sql
-GRANT ALL PRIVILEGES ON TABLE table_name TO new_user;
-```
-
-
-
+### DELETE
+* /usuarios
 
 
 
