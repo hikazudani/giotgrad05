@@ -17,4 +17,4 @@ WORKDIR /springboot
 EXPOSE 3001
 
 # Run the project
-ENTRYPOINT ["java", "-jar", "/springboot/spring-package/target/gateway-service-0.0.1-SNAPSHOT.jar"]
+ENTRYPOINT ["java", "-jar", "/springboot/spring-package/EnergyMonitoringApplication-master/target/EnergyMonitoringApplication-0.0.1-SNAPSHOT.jar"]

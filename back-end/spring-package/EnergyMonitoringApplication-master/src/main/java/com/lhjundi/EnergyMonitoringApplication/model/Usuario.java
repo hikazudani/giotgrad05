@@ -37,4 +37,16 @@ public class Usuario {
         senha.ifPresent( s -> this.senha = s);
         consumomax.ifPresent( s -> this.consumomax = s);
     }
+
+    public Long getId() {
+        return this.id;
+    }
+
+    public String getNome() {
+        return this.nome;
+    }
+
+    public double getConsumomax() {
+        return this.consumomax;
+    }
 }
