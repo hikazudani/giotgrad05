@@ -1,6 +1,6 @@
 FROM node:22-alpine
 
-WORKDIR /react-app/
+WORKDIR /app/
 
 # Copy the dependencies list to the container
 COPY package.json .
@@ -10,7 +10,7 @@ RUN npm install
 # Copy the rest of the files
 COPY . .
 
-EXPOSE 3000
+EXPOSE 6015
 
 # Using vite to make a Typescript + React project
 CMD ["npm", "run", "dev"]
