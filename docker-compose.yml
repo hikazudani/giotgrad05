@@ -14,14 +14,17 @@ services:
       - ./data/mosquitto_data:/mosquitto/data
     command: /mosquitto/init.sh
 
-  # front-end:
-  #   # Build from React Dockerfile
-  #   build: ./front-end
-  #   ports:
-  #     - 3000:3000
-  #   # Should build after having back-end
-  #   depends_on:
-  #     - back-end
+  front-end:
+    # Build from React Dockerfile
+    build: ./front-end
+    ports:
+      - 6015:6015
+    volumes:
+      - ./front-end/:/app
+      - /app/node_modules
+    # Should build after having back-end
+    # depends_on:
+    #   - back-end
   
   # back-end:
   #   # Build from SpringBoot Dockerfile
