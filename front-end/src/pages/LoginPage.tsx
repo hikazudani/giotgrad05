@@ -6,7 +6,7 @@ interface LoginPageProps {}
 
 const LoginPage: React.FC<LoginPageProps> = () => {
   return (
-    <main className="flex overflow-hidden flex-col justify-center items-center px-20 py-36 font-medium bg-neutral-700 max-md:px-5 max-md:py-24">
+    <main className="flex overflow-hidden flex-col justify-center items-center px-20 py-28 font-medium bg-neutral-700 max-md:px-5 max-md:py-24">
       <div className="flex flex-col items-center max-w-full w-[385px]">
         <img
           loading="lazy"
@@ -14,7 +14,7 @@ const LoginPage: React.FC<LoginPageProps> = () => {
           alt="Energy Monitoring logo"
           className="object-contain self-stretch w-full aspect-[0.89]"
         />
-        <form>
+        <form className="flex flex-col align-center justify-center">
           <InputField
             label="Email"
             placeholder="Digite seu e-mail"
@@ -25,10 +25,8 @@ const LoginPage: React.FC<LoginPageProps> = () => {
             placeholder="Digite sua senha"
             type="password"
           />
-          <div className="flex flex-col align-center justify-center">
-            <Button text="Entrar" />
-            <Button text="Cadastre-se" />
-          </div>
+          <Button text="Entrar" />
+          <Button text="Cadastre-se" />
         </form>
       </div>
     </main>
