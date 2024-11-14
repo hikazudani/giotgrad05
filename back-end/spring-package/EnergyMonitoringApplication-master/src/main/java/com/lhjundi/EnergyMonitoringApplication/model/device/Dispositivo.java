@@ -43,4 +43,20 @@ public class Dispositivo {
     public void excluir(){
         this.ativo = false;
     }
+
+    public Long getId() {
+        return this.id;
+    }
+
+    public String getDescricao() {
+        return this.descricao;
+    }
+
+    public double getTensao() {
+        return this.tensao;
+    }
+
+    public double getPotenciamax() {
+        return this.potenciamax;
+    }
 }
