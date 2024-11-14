@@ -1,4 +1,4 @@
-package com.lhjundi.EnergyMonitoringApplication.model;
+package com.lhjundi.EnergyMonitoringApplication.model.user;
 
 public record ListUsersDTO(
         Long id,

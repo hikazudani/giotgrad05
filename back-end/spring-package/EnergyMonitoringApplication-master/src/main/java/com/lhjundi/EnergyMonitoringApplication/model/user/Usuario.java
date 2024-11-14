@@ -1,4 +1,4 @@
-package com.lhjundi.EnergyMonitoringApplication.model;
+package com.lhjundi.EnergyMonitoringApplication.model.user;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
