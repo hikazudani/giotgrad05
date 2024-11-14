@@ -1,6 +1,6 @@
 FROM node:22-alpine
 
-WORKDIR /app/
+WORKDIR /app
 
 # Copy the dependencies list to the container
 COPY package.json .

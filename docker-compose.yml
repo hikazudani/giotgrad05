@@ -25,6 +25,7 @@ services:
     # Should build after having back-end
     depends_on:
       - back-end
+    command: npm run dev
   
   back-end:
     # Build from SpringBoot Dockerfile
