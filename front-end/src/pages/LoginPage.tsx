@@ -25,8 +25,8 @@ const LoginPage: React.FC<LoginPageProps> = () => {
             placeholder="Digite sua senha"
             type="password"
           />
-          <Button text="Entrar" />
-          <Button text="Cadastre-se" />
+          <Button text="Entrar" type="submit"/>
+          <Button to="/cadastrese" text="Cadastre-se" />
         </form>
       </div>
     </main>
