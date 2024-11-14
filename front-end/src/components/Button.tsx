@@ -1,0 +1,15 @@
+import React from 'react';
+
+interface ButtonProps {
+  text: string;
+}
+
+const Button: React.FC<ButtonProps> = ({ text }) => {
+  return (
+    <button className="px-10 py-4 mt-6 max-w-full text-lg font-bold text-center text-orange-400 whitespace-nowrap bg-white fill-white w-[200px] max-md:px-5">
+      {text}
+    </button>
+  );
+};
+
+export default Button;
