@@ -8,7 +8,7 @@ const formFields = [
   { label: 'Email', placeholder: 'Digite seu email', type: 'email' },
   { label: 'Senha', placeholder: 'Digite sua senha', type: 'password' },
   { label: 'Confirmação senha', placeholder: 'Digite sua senha novamente', type: 'password' },
-  { label: 'Consumo máximo (Wh/s)', placeholder: 'Digite o consumo máximo por segundo', type: 'number' }
+  { label: 'Consumo máximo instanâneo (KW)', placeholder: 'Digite o consumo máximo instantâneo', type: 'number', hasInfo: true, description: 'Este valor será usado para enviar alertas por email caso a potência ultrapasse o valor digitado' }
 ];
 
 const SignUpPage: React.FC = () => {
@@ -19,10 +19,6 @@ const SignUpPage: React.FC = () => {
           {formFields.map((field, index) => (
             <InputField key={index} {...field} />
           ))}
-          <div className="flex gap-1 items-start self-start text-base text-white mt-6">
-            <div className="w-[222px]">Consumo máximo (Wh/s)</div>
-            <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/500758020d9645a298c9e74971dc2220/de253600ffd4b0523b7ef44dac596da11cfec5aba72e71fb48980db060200db3?apiKey=500758020d9645a298c9e74971dc2220&" className="object-contain shrink-0 aspect-[1.08] fill-orange-400 w-[13px]" alt="" />
-          </div>
         </div>
         <Button text='Criar cadastro' type="submit"/>
       </form>
