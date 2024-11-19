@@ -15,7 +15,7 @@ const InputInfo: React.FC<InputInfoProps> = ({
 
   return (
     <div
-      className="relative ml-2 w-6 h-6 cursor-pointer"
+      className="relative ml-2 w-5 h-5"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
