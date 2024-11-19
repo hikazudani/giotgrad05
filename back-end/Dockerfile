@@ -14,7 +14,7 @@ RUN mvn clean package -DskipTests
 
 WORKDIR /springboot
 
-EXPOSE 3001
+EXPOSE 7015
 
 # Run the project
 ENTRYPOINT ["java", "-jar", "/springboot/spring-package/EnergyMonitoringApplication-master/target/EnergyMonitoringApplication-0.0.1-SNAPSHOT.jar"]

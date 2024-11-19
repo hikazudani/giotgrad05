@@ -31,7 +31,7 @@ services:
     # Build from SpringBoot Dockerfile
     build: ./back-end
     ports:
-      - 3001:3001
+      - 7015:7015
     environment:
       # Env variable for database database://host/database_name
       DB_URL: postgresql://postgres:jundi@database:5432/energy_monitoring_db
