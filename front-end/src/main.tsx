@@ -9,6 +9,7 @@ import SignUpPage from "./pages/SignUpPage.tsx";
 import OverviewPage from "./pages/OverviewPage.tsx";
 import SensoresPage from "./pages/SensoresPage.tsx"
 import DispositivosPage from "./pages/DispositivosPage.tsx";
+import ConfiguracoesPage from "./pages/ConfiguracoesPage.tsx";
 
 const router = createBrowserRouter([
   {
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
   {
     path: "/dispositivos",
     element: <DispositivosPage />,
+  },
+  {
+    path: "/configuracoes",
+    element: <ConfiguracoesPage />,
   },
 ]);
 
