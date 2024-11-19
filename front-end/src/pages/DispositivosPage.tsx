@@ -16,7 +16,7 @@ const DispositivosPage: React.FC = () => {
               <Button second={true} text="Adicionar Dispositivo" />
             </div>
             <ContentLine>
-              <Sensor sensorName="Geladeira" buttonText />
+              <Sensor sensorName="Geladeira" />
             </ContentLine>
             <ContentLine>
               <Sensor sensorName="Airfryer" />
