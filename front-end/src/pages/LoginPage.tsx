@@ -6,7 +6,7 @@ interface LoginPageProps {}
 
 const LoginPage: React.FC<LoginPageProps> = () => {
   return (
-    <main className="flex overflow-hidden flex-col justify-center items-center px-20 py-28 font-medium bg-neutral-700 max-md:px-5 max-md:py-24">
+    <main className="flex flex-col justify-center items-center h-screen font-medium bg-neutral-700 max-md:px-5 max-md:py-24">
       <div className="flex flex-col items-center max-w-full w-[385px]">
         <img
           loading="lazy"
@@ -25,7 +25,7 @@ const LoginPage: React.FC<LoginPageProps> = () => {
             placeholder="Digite sua senha"
             type="password"
           />
-          <Button text="Entrar" type="submit"/>
+          <Button to="/overview" text="Entrar" type="submit"/>
           <Button to="/cadastrese" text="Cadastre-se" />
         </form>
       </div>
