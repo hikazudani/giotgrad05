@@ -22,8 +22,8 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage }) => {
 
   return (
     <aside className="flex sticky top-0 h-screen">
-      <div className="h-screen flex w-full bg-neutral-700">
-        <div className="flex flex-col px-3.5 pt-7 bg-zinc-800 max-md:hidden max-md:pb-24">
+      <div className="h-screen flex w-full bg-neutral-700 rounded-3xl">
+        <div className="flex flex-col px-3.5 pt-7 bg-zinc-800 max-md:hidden max-md:pb-24 rounded-br-3xl rounded-tr-3xl">
           {isVisible ? (
             <img
               loading="lazy"
