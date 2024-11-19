@@ -1,10 +1,48 @@
-import React from "react";
+import React, { useState } from "react";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
+import { API_ENDPOINTS } from "../config";
+
 
 interface LoginPageProps {}
 
 const LoginPage: React.FC<LoginPageProps> = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+
+    try {
+      console.log(API_ENDPOINTS.LOGIN)
+      const response = await fetch(API_ENDPOINTS.LOGIN, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Erro ao fazer login. Verifique suas credenciais.");
+      }
+
+      const data = await response.json();
+      console.log("Login bem-sucedido:", data);
+
+      // Armazene o token, se aplicável
+      localStorage.setItem("token", data.token);
+      alert("Login realizado com sucesso!");
+    } catch (err: any) {
+      setError(err.message || "Erro inesperado ao fazer login.");
+    }
+  };
+
   return (
     <main className="flex flex-col justify-center items-center h-screen font-medium bg-neutral-700 max-md:px-5 max-md:py-24">
       <div className="flex flex-col items-center max-w-full w-[385px]">
@@ -14,18 +52,23 @@ const LoginPage: React.FC<LoginPageProps> = () => {
           alt="Energy Monitoring logo"
           className="object-contain self-stretch w-full aspect-[0.89]"
         />
-        <form className="flex flex-col align-center justify-center">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col align-center justify-center"
+        >
           <InputField
             label="Email"
             placeholder="Digite seu e-mail"
             type="email"
+            onChange={(e) => setEmail(e.target.value)}
           />
           <InputField
             label="Senha"
             placeholder="Digite sua senha"
             type="password"
+            onChange={(e) => setPassword(e.target.value)}
           />
-          <Button to="/overview" text="Entrar" type="submit"/>
+          <Button text="Entrar" type="submit" />
           <Button to="/cadastrese" text="Cadastre-se" />
         </form>
       </div>
