@@ -6,7 +6,7 @@ interface ContentLineProps {
 
 const ContentLine: React.FC<ContentLineProps> = ({ children }) => {
   return (
-    <div className="flex flex-wrap gap-16 items-start mt-9 w-[1000px] max-md:max-w-full">
+    <div className="flex flex-wrap gap-16 items-center justify-center mt-9 w-full min-w-[900px]">
       {children}
     </div>
   );
