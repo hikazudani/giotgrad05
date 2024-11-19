@@ -9,6 +9,7 @@ import LoginPage from './pages/LoginPage.tsx';
 
 import './index.css'
 import SignUpPage from './pages/SignUpPage.tsx';
+import OverviewPage from './pages/OverviewPage.tsx';
 
 const router = createBrowserRouter([
   {
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
   {
     path: "/cadastrese",
     element: <SignUpPage/>,
+  },
+  {
+    path: "/overview",
+    element: <OverviewPage/>,
   },
 ]);
 
