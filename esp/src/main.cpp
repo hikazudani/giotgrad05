@@ -74,9 +74,9 @@ void setup()
     Serial.begin(115200);
     analogReadResolution(12); // Ajusta para 10 bits, como no Arduino
     SCT013.current(pinSCT, ICAL);
-    setup_wifi();
-    espClient.setCACert(ca_cert);
-    client.setServer(mqtt_server, mqtt_port);
+    // setup_wifi();
+    // espClient.setCACert(ca_cert);
+    // client.setServer(mqtt_server, mqtt_port);
 }
 
 void reconnect()
@@ -101,11 +101,11 @@ void reconnect()
 void loop()
 {   
     // Conectando ao servidor MQTT Mosquitto
-    if (!client.connected())
-    {
-        reconnect();
-    }
-    client.loop();
+    // if (!client.connected())
+    // {
+    //     reconnect();
+    // }
+    // client.loop();
 
     double Irms = SCT013.calcIrms(2500); // Aumente o número de amostras para estabilidade
     potencia = Irms * tensao;            // Calcula a potência instantânea
@@ -115,9 +115,9 @@ void loop()
     String powerData = String(potencia); // Potência com 2 casas decimais
 
     // Publica corrente
-    client.publish(publish_topic_current, currentData.c_str());
-    // Publica potência
-    client.publish(publish_topic_power, powerData.c_str());
+    // client.publish(publish_topic_current, currentData.c_str());
+    // // Publica potência
+    // client.publish(publish_topic_power, powerData.c_str());
 
     Serial.print("Corrente = ");
     Serial.print(Irms);
