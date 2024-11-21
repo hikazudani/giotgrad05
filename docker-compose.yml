@@ -32,6 +32,8 @@ services:
   database:
     image: postgres
     restart: always
+    env_file:
+      - ./back-end/.env
     volumes:
       - ./back-end/postgres/init.sh:/docker-entrypoint-initdb.d/init-database.sh
     environment:
@@ -56,8 +58,3 @@ secrets:
     file: ./secrets/MQTT_USER.txt
   MQTT_PASSWORD:
     file: ./secrets/MQTT_PASSWORD.txt
-
-# Declaring volume
-volumes:
-  db_data:
-  mosquitto_data:
