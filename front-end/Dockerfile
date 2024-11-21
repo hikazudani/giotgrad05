@@ -5,7 +5,7 @@ WORKDIR /app
 # Copy the dependencies list to the container
 COPY package.json .
 
-RUN npm install -f --no-optional
+RUN npm install --verbose
 
 # Copy the rest of the files
 COPY . .

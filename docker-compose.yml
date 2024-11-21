@@ -13,6 +13,8 @@ services:
       - ./certs:/mosquitto/config/certs
       - ./data/mosquitto_data:/mosquitto/data
     command: /mosquitto/init.sh
+    depends_on:
+      - database
 
   front-end:
     # Build from React Dockerfile
@@ -41,7 +43,7 @@ services:
   
   database:
     # Pull a Postgres image
-    image: postgres:latest
+    build: ./database
     ports:
       - 5432:5432
     # Storage data from db
