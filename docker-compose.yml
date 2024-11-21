@@ -29,9 +29,19 @@ services:
       - back-end
     command: npm run dev
   
+  database:
+    image: postgres
+    restart: always
+    volumes:
+      - ./back-end/postgres/init.sh:/docker-entrypoint-initdb.d/init-database.sh
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - 5432:5432
+
   back-end:
     # Build from SpringBoot Dockerfile
-    build: ./back-end
+    build: ./back-end/spring-package
     ports:
       - 7015:7015
     environment:
@@ -40,15 +50,6 @@ services:
     # Should build after having database
     depends_on:
       - database
-  
-  database:
-    # Pull a Postgres image
-    build: ./database
-    ports:
-      - 5432:5432
-    # Storage data from db
-    volumes:
-      - db_data:/var/lib/postgresql/data
 
 secrets:
   MQTT_USER:

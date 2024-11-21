@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y maven
 WORKDIR /springboot
 
 # Copy the project to Docker Container
-COPY ./spring-package/EnergyMonitoringApplication-master /springboot/EnergyMonitoringApplication-master
+COPY ./EnergyMonitoringApplication-master /springboot/EnergyMonitoringApplication-master
 
 # Alterar para o diretório do projeto onde está o pom.xml
 WORKDIR /springboot/EnergyMonitoringApplication-master
