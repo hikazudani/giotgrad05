@@ -46,9 +46,10 @@ services:
     build: ./back-end/spring-package
     ports:
       - 7015:7015
-    environment:
-      # Env variable for database database://host/database_name
-      DB_URL: postgresql://postgres:jundi@database:5432/energy_monitoring_db
+    env_file:
+    - ./back-end/.env
+    volumes:
+      - ./back-end/.env:/springboot/EnergyMonitoringApplication-master/.env
     # Should build after having database
     depends_on:
       - database
