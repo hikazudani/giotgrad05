@@ -9,9 +9,10 @@ Repositório do Grupo05
 # Como fazer tudo
 
 ## Port Mapping:
-    front-end: `3000:3000`
+    broker: `5015:5015`
+    front-end: `6015:6015`
     back-end: `3001:3001`
-    Postgresql: `5432:5432`
+    database: `7015:7015`
 
 
 > [!IMPORTANT]
