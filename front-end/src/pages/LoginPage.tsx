@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import InputField from "../components/InputField";
+import LoginInput from "../components/LoginInput";
 import Button from "../components/Button";
 import { API_ENDPOINTS } from "../config";
 
@@ -56,13 +56,13 @@ const LoginPage: React.FC<LoginPageProps> = () => {
           onSubmit={handleSubmit}
           className="flex flex-col align-center justify-center"
         >
-          <InputField
+          <LoginInput
             label="Email"
             placeholder="Digite seu e-mail"
             type="email"
             onChange={(e) => setEmail(e.target.value)}
           />
-          <InputField
+          <LoginInput
             label="Senha"
             placeholder="Digite sua senha"
             type="password"
