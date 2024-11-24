@@ -20,6 +20,7 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
+    private String email;
     private String senha;
     private double consumomax;
     private Boolean ativo;
@@ -29,6 +30,7 @@ public class Usuario {
         this.nome = dto.nome();
         this.senha = dto.senha();
         this.consumomax = dto.consumomax();
+        this.email = dto.email();
     }
 
     public void atualizarInformacoes(UpdateUserDTO dto) {
