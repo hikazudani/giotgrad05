@@ -1,5 +1,5 @@
 import React from "react";
-import InputField from "../components/InputField";
+import LoginInput from "../components/LoginInput";
 import Button from "../components/Button";
 
 const formFields = [
@@ -27,7 +27,7 @@ const SignUpPage: React.FC = () => {
       <form className="flex flex-col max-w-full w-[359px]">
         <div className="flex flex-col font-medium">
           {formFields.map((field, index) => (
-            <InputField key={index} {...field} />
+            <LoginInput key={index} {...field} />
           ))}
         </div>
         <div className="pt-6">
