@@ -2,13 +2,7 @@ import React from "react";
 import Sidebar from "../components/Sidebar";
 import Container from "../components/Container";
 import ContentLine from "../components/ContentLine";
-import ProfileField from "../components/ProfileField";
-
-interface ProfileFieldProps {
-  label: string;
-  value: string;
-  showInfoIcon?: boolean;
-}
+import EditField from "../components/EditField";
 
 const userData: UserProfileData = {
   name: "Vinicius Soares Martins",
@@ -24,16 +18,16 @@ const ConfiguracoesPage: React.FC = () => {
       <Container>
         <div className="flex flex-col w-full mb-24">
           <ContentLine>
-            <ProfileField label="Nome:" value={userData.name} />
+            <EditField label="Nome:" value={userData.name} />
           </ContentLine>
           <ContentLine>
-            <ProfileField label="Email:" value={userData.email} />
+            <EditField label="Email:" value={userData.email} />
           </ContentLine>
           <ContentLine>
-            <ProfileField label="Senha:" value={userData.password} />
+            <EditField label="Senha:" value={userData.password} />
           </ContentLine>
           <ContentLine>
-            <ProfileField
+            <EditField
               label="Consumo máximo instantâneo:"
               value={userData.maxConsumption}
               showInfoIcon={true}

@@ -1,13 +1,13 @@
 import React from "react";
 import InputInfo from "./InputInfo";
 
-interface ProfileFieldProps {
+interface EditFieldProps {
   label: string;
   value: string;
   showInfoIcon?: boolean;
 }
 
-const ProfileField: React.FC<ProfileFieldProps> = ({
+const EditField: React.FC<EditFieldProps> = ({
   label,
   value,
   showInfoIcon,
@@ -37,4 +37,4 @@ const ProfileField: React.FC<ProfileFieldProps> = ({
   );
 };
 
-export default ProfileField;
+export default EditField;
