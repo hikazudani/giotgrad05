@@ -1,45 +1,26 @@
-import React, { useState } from "react";
-import InputInfo from "./InputInfo";
+import React from "react";
 
 interface InputFieldProps {
   label: string;
   placeholder: string;
-  type: string;
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  hasInfo?: boolean;
-  description?: string;
+  value: string;
+  onChange: (value: string) => void;
 }
 
-const InputField: React.FC<InputFieldProps> = ({
-  label,
-  placeholder,
-  type,
-  onChange,
-  hasInfo,
-  description,
-}) => {
-  const id = `input-${label.replace(/\s+/g, "-").toLowerCase()}`;
+const InputField: React.FC<InputFieldProps> = ({ label, placeholder, value, onChange }) => {
   return (
-    <div className="flex flex-col mt-9 max-w-full w-[358px]">
-      <div className="flex items-center">
-        <label htmlFor={id} className="text-base text-white">
-          {label}
-        </label>
-        {hasInfo && description && (
-          <InputInfo
-            src="https://cdn.builder.io/api/v1/image/assets/500758020d9645a298c9e74971dc2220/de253600ffd4b0523b7ef44dac596da11cfec5aba72e71fb48980db060200db3?apiKey=500758020d9645a298c9e74971dc2220&"
-            alt="Info Image"
-            description={description}
-          />
-        )}
-      </div>
-      <div className="flex flex-col mt-1 w-full text-sm rounded-3xl text-neutral-700">
+    <div className="flex flex-col w-full">
+      <label htmlFor={label.toLowerCase()} className="text-base text-zinc-800">
+        {label}
+      </label>
+      <div className="flex flex-col mt-1 w-full text-sm text-stone-300">
         <input
-          type={type}
-          id={id}
+          type="text"
+          id={label.toLowerCase()}
+          className="px-3 py-4 bg-white border-b border-solid border-b-zinc-800 text-zinc-800"
           placeholder={placeholder}
-          onChange={onChange}
-          className="px-2.5 py-3.5 bg-white rounded-2xl border-b border-solid border-b-zinc-800 max-md:pr-5"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           required
         />
       </div>
