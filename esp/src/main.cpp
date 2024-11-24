@@ -5,8 +5,8 @@
 #include "EmonLib.h"
 
 // Configurações do WiFi e MQTT
-const char *ssid = "nome_wifi";
-const char *password = "senha_wifi";
+const char *ssid = "LASDPC-LAB";
+const char *password = "L2sdpc2017";
 const char *mqtt_server = "andromeda.lasdpc.icmc.usp.br";
 const int mqtt_port = 5015; // Porta com TLS
 
@@ -17,31 +17,31 @@ const char *mqtt_password = "password";
 // Certificado TLS
 const char *ca_cert =
 "-----BEGIN CERTIFICATE-----\n"
-"MIIDrTCCApWgAwIBAgIUC+sQRhWYGy/D85LgwxCjfUR11bowDQYJKoZIhvcNAQEL"
+"MIIDrTCCApWgAwIBAgIUS1tn0/NwCkaGN0LTuOuQF8Et0TUwDQYJKoZIhvcNAQEL"
 "BQAwZjELMAkGA1UEBhMCQlIxCzAJBgNVBAgMAlNQMRMwEQYDVQQHDApTYW8gQ2Fy"
 "bG9zMRQwEgYDVQQKDAtJb1QgcHJvamVjdDEPMA0GA1UECwwGY2xpZW50MQ4wDAYD"
-"VQQDDAV0ZXN0ZTAeFw0yNDExMTIxODE2NDNaFw0yOTExMTkxODE2NDNaMGYxCzAJ"
+"VQQDDAV0ZXN0ZTAeFw0yNDExMjIxODUwMDNaFw0yOTExMjkxODUwMDNaMGYxCzAJ"
 "BgNVBAYTAkJSMQswCQYDVQQIDAJTUDETMBEGA1UEBwwKU2FvIENhcmxvczEUMBIG"
 "A1UECgwLSW9UIHByb2plY3QxDzANBgNVBAsMBmNsaWVudDEOMAwGA1UEAwwFdGVz"
-"dGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCnaORe3N5K7/4bLOvR"
-"JQ9NDT9LVzj/DV11ihXyTo25+xU3SCB7yOQ+KZLoaSfXOc3ZSdPb/bXB1M0do91q"
-"VnPd5Oxce+dpTF+A0UOwfGKYwj+2yOaQlvQwiGmGnfGGXVgmTR8uU3kzJfeb378r"
-"DlEzxK+XOFdIsxzPiRVOvK3MtwWPE9BIv0S5kBg8mgChVRJXhWhEtuJ5wHxsDcg5"
-"Dlk9MiAkyITmdyvcgFsiXLQ/YmYi7NYetKKM64qdXsD8nBD1n5x8yzl4/1xvVIrK"
-"7ZSZHJDIywlBH+ox+aBamSd/cX7UhdjVgDR+drv0pW0DbBUP3C4jHP38MJ7EvZ9n"
-"/Mm7AgMBAAGjUzBRMB0GA1UdDgQWBBRBZrrgWy2VIbiqpf11170hT6SKMzAfBgNV"
-"HSMEGDAWgBRBZrrgWy2VIbiqpf11170hT6SKMzAPBgNVHRMBAf8EBTADAQH/MA0G"
-"CSqGSIb3DQEBCwUAA4IBAQBGMf9vNe/gYb0tmPHoc1nyyRaEgi9FVsmpRWL2IuVD"
-"1Ebq8vKtnwUEg0SNL3cSp9BJbCHNzdUhXaR73Bve6CdifjKukUrlxK2FhU4EImYi"
-"CY5Gti3YIh4cb+tJtYgPQhrl8rKYIlvJf6+vZg2aiTFiNBxg/mCdzPMvaG/MUbmD"
-"k6O/6eNjGmZX1i4VkTMFJqKFRfGRDHG/ljIrBnH56fgARETFNpo0yEO8xilEyTCZ"
-"GPptBXJrSQyt5Ea90K5KW0zgD3XdRmZYxn36fxv8JGCJfy+RvlLDU+abL9I9qIi0"
-"QhtyOh+6eg32022hGZDMD4KWsQXZ7VbF7hmmr9LdRqc9"
-"-----END CERTIFICATE-----";
+"dGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDKsyidjQtt/9/jLDxz"
+"QF3jOA5Gef4nt46d1sFy2HpEoiYo2SHJ67M0eDNNokVCwRvfoo+WkfUiDsMRsZ4H"
+"q5/tbODOqyvW2rik8R6wzx9Mbz1272HB7LXMO943QnBxQDVCo6G79lwyxYjnvPtm"
+"IG4zLGUmE07Ut3HvyzwDODhvssQ6VSSCHNLGZmNHIh3muMoa8YEEbFq9s7999epl"
+"hXvyVGp0HxbBMTPP1fqrmdczL17420BUBP2Rc31nea32nBdAD+CFqyt5KTGbXrPW"
+"Uiu+CHoZ6rkm59pCP21Sp14MM/hcC5NAJYZDFXp+G9qr0R2BY/cXj6+RWGG1Rrx3"
+"7RjvAgMBAAGjUzBRMB0GA1UdDgQWBBSO99uMSafUYxk4JW9MxbBpHgupCTAfBgNV"
+"HSMEGDAWgBSO99uMSafUYxk4JW9MxbBpHgupCTAPBgNVHRMBAf8EBTADAQH/MA0G"
+"CSqGSIb3DQEBCwUAA4IBAQAe39N/qZhGC3NSgGZhSWzp6z2RUBwG59vcu7Z5V96q"
+"k8KnO7ww3H9XEGH0dEWcxzlDKUyFd/i5oRWvUqYWyLyEZ3TfVAZZaHqNgllVnKix"
+"mRJNauJsB3agvHgq/agBZ4OGUWFEhk1bXygko0H02p4dZePjjGwQwE9U3sjqTFRF"
+"nBlLHn2d5nM9kLgamcTV1SvIzlZncPPFV0GzN1zJSiKzw55VjtmAi0KdDADTdAZ1"
+"OE2CGR0yd/c2jagceh1ppHnFspZbJASOpAjL4oIlD0GzYWRbqKPz6y20yzVJZggu"
+"k7886aSPrd9lO2sxcdAZ8aBsSfcBdeSzT8tCoGgCNbxL"
+"\n-----END CERTIFICATE-----";
 
 // Tópico de publicação MQTT
-const char *publish_topic_current = "sensor/corrente";
-const char *publish_topic_power = "sensor/potencia";
+const char *publish_topic_current = "sensor1/corrente";
+const char *publish_topic_power = "sensor1/potencia";
 
 // Variáveis para o sensor de corrente e potência
 EnergyMonitor SCT013;
