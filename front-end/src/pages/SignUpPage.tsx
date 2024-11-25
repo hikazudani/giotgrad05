@@ -78,6 +78,8 @@ const SignUpPage: React.FC = () => {
       if (response.ok) {
         setMessage("Usuário criado com sucesso!");
         localStorage.setItem("userEmail", formData.email);
+        localStorage.setItem("userName", formData.nome);
+        localStorage.setItem("userConsumption", formData.maxConsumption);
         navigate("/overview");
       } else {
         const errorData = await response.json();
