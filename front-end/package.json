@@ -30,5 +30,6 @@
     "postcss": "^8.4.49",
     "autoprefixer": "^10.4.20",
     "ts-node": "^10.9.2"
-  }
+  },
+  "proxy": "http://andromeda.lasdpc.icmc.usp.br:7015"
 }
