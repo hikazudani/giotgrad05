@@ -7,9 +7,10 @@ import LoginPage from "./pages/LoginPage.tsx";
 import "./index.css";
 import SignUpPage from "./pages/SignUpPage.tsx";
 import OverviewPage from "./pages/OverviewPage.tsx";
-import SensoresPage from "./pages/SensoresPage.tsx"
+import SensoresPage from "./pages/SensoresPage.tsx";
 import DispositivosPage from "./pages/DispositivosPage.tsx";
 import ConfiguracoesPage from "./pages/ConfiguracoesPage.tsx";
+import ProtectedRoute from "./components/ProtectedRoute.tsx";
 
 const router = createBrowserRouter([
   {
@@ -22,19 +23,35 @@ const router = createBrowserRouter([
   },
   {
     path: "/overview",
-    element: <OverviewPage />,
+    element: (
+      <ProtectedRoute>
+        <OverviewPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/sensores",
-    element: <SensoresPage />,
+    element: (
+      <ProtectedRoute>
+        <SensoresPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/dispositivos",
-    element: <DispositivosPage />,
+    element: (
+      <ProtectedRoute>
+        <DispositivosPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/configuracoes",
-    element: <ConfiguracoesPage />,
+    element: (
+      <ProtectedRoute>
+        <ConfiguracoesPage />
+      </ProtectedRoute>
+    ),
   },
 ]);
 
