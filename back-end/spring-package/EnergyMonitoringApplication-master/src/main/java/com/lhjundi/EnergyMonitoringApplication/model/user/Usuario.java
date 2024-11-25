@@ -1,11 +1,13 @@
 package com.lhjundi.EnergyMonitoringApplication.model.user;
 
+import com.lhjundi.EnergyMonitoringApplication.model.sensor.Sensor;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -20,6 +22,9 @@ public class Usuario {
     private String senha;
     private double consumomax;
     private Boolean ativo;
+
+    @OneToMany(mappedBy = "usuario")
+    private List<Sensor> sensores;
 
     public Usuario() {
     }
@@ -45,9 +50,9 @@ public class Usuario {
         Optional<String> nome = Optional.ofNullable(dto.nome());
         Optional<String> senha = Optional.ofNullable(dto.senha());
         Optional<Double> consumomax = Optional.of(dto.consumomax());
-        nome.ifPresent( s -> this.nome = s);
-        senha.ifPresent( s -> this.senha = s);
-        consumomax.ifPresent( s -> this.consumomax = s);
+        nome.ifPresent(s -> this.nome = s);
+        senha.ifPresent(s -> this.senha = s);
+        consumomax.ifPresent(s -> this.consumomax = s);
     }
 
     public void excluir() {

@@ -1,10 +1,8 @@
 package com.lhjundi.EnergyMonitoringApplication.model.device;
 
+import com.lhjundi.EnergyMonitoringApplication.model.sensor.Sensor;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+
 
 import java.util.Objects;
 import java.util.Optional;
@@ -19,6 +17,9 @@ public class Dispositivo {
     private double tensao;
     private double potenciamax;
     private Boolean ativo;
+
+    @OneToOne(mappedBy = "dispositivo")
+    private Sensor sensor;
 
     public Dispositivo() {
     }
@@ -38,16 +39,16 @@ public class Dispositivo {
         this.ativo = ativo;
     }
 
-    public void atualizarInformacoes(UpdateDeviceDTO dto){
+    public void atualizarInformacoes(UpdateDeviceDTO dto) {
         Optional<String> descricao = Optional.ofNullable(dto.descricao());
         Optional<Double> tensao = Optional.ofNullable(dto.tensao());
         Optional<Double> potenciamax = Optional.ofNullable(dto.potenciamax());
-        descricao.ifPresent(s->this.descricao = s);
-        tensao.ifPresent(s->this.tensao = s);
-        potenciamax.ifPresent(s->this.potenciamax = s);
+        descricao.ifPresent(s -> this.descricao = s);
+        tensao.ifPresent(s -> this.tensao = s);
+        potenciamax.ifPresent(s -> this.potenciamax = s);
     }
 
-    public void excluir(){
+    public void excluir() {
         this.ativo = false;
     }
 
