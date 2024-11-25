@@ -18,6 +18,7 @@ import java.util.Optional;
 @RequestMapping("usuarios")
 public class UserController {
 
+
     @Autowired
     private UsuarioRepository repository;
 
@@ -30,8 +31,15 @@ public class UserController {
         return ResponseEntity.created(uri).body(new DetailUserDTO(usuario));
     }
 
+    @PostMapping("login")
+    public ResponseEntity buscarPorNomeEEmail(@RequestBody BuscaUsuarioDTO dto) {
+        Optional<Usuario> usuario = repository.findByNomeAndEmail(dto.nome(), dto.email());
+        return usuario.map(u -> ResponseEntity.ok(new DetailUserDTO(u)))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @GetMapping
-    public ResponseEntity listar(Pageable pagination){
+    public ResponseEntity listar(Pageable pagination) {
         Page<Usuario> page = repository.findAll(pagination);
         return ResponseEntity.ok(page);
     }
@@ -48,7 +56,7 @@ public class UserController {
 
     @GetMapping
     @RequestMapping("relatorios")
-    public ResponseEntity listarUsuariosAtivos(){
+    public ResponseEntity listarUsuariosAtivos() {
         List<ListUsersDTO> list = repository.findAllByAtivoTrue()
                 .stream()
                 .map(ListUsersDTO::new)
@@ -58,7 +66,7 @@ public class UserController {
 
     @PutMapping
     @Transactional
-    public ResponseEntity update(@RequestBody @Valid UpdateUserDTO dto){
+    public ResponseEntity update(@RequestBody @Valid UpdateUserDTO dto) {
         Usuario usuario = repository.getReferenceById(dto.id());
         usuario.atualizarInformacoes(dto);
         return ResponseEntity.ok(new DetailUserDTO(usuario));
@@ -66,7 +74,7 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @Transactional
-    public ResponseEntity delete(@PathVariable Long id){
+    public ResponseEntity delete(@PathVariable Long id) {
         Usuario usuario = repository.getReferenceById(id);
         usuario.excluir();
         return ResponseEntity.noContent().build();
