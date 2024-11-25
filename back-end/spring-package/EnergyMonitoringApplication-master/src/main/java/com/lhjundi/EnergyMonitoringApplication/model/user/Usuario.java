@@ -6,15 +6,11 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.util.Objects;
 import java.util.Optional;
 
 @Table(name = "usuarios")
 @Entity(name = "Usuario")
-@Embeddable
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
-@EqualsAndHashCode(of = "id")
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,12 +21,24 @@ public class Usuario {
     private double consumomax;
     private Boolean ativo;
 
+    public Usuario() {
+    }
+
     public Usuario(UsuarioDTO dto) {
         this.ativo = true;
         this.nome = dto.nome();
         this.senha = dto.senha();
         this.consumomax = dto.consumomax();
         this.email = dto.email();
+    }
+
+    public Usuario(Long id, String nome, String email, String senha, double consumomax, Boolean ativo) {
+        this.id = id;
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.consumomax = consumomax;
+        this.ativo = ativo;
     }
 
     public void atualizarInformacoes(UpdateUserDTO dto) {
@@ -42,19 +50,79 @@ public class Usuario {
         consumomax.ifPresent( s -> this.consumomax = s);
     }
 
+    public void excluir() {
+        this.ativo = false;
+    }
+
+    @Override
+    public String toString() {
+        return "Usuario{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", email='" + email + '\'' +
+                ", senha='" + senha + '\'' +
+                ", consumomax=" + consumomax +
+                ", ativo=" + ativo +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Usuario usuario = (Usuario) o;
+        return Objects.equals(id, usuario.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
     public Long getId() {
-        return this.id;
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNome() {
-        return this.nome;
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 
     public double getConsumomax() {
-        return this.consumomax;
+        return consumomax;
     }
 
-    public void excluir() {
-        this.ativo = false;
+    public void setConsumomax(double consumomax) {
+        this.consumomax = consumomax;
+    }
+
+    public Boolean getAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(Boolean ativo) {
+        this.ativo = ativo;
     }
 }
