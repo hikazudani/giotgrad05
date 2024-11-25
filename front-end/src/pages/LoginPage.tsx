@@ -2,11 +2,13 @@ import React, { useState } from "react";
 import LoginInput from "../components/LoginInput";
 import Button from "../components/Button";
 import { API_ENDPOINTS } from "../config";
+import { useNavigate } from "react-router-dom";
 
 
 interface LoginPageProps {}
 
 const LoginPage: React.FC<LoginPageProps> = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -16,15 +18,14 @@ const LoginPage: React.FC<LoginPageProps> = () => {
     setError("");
 
     try {
-      console.log(API_ENDPOINTS.LOGIN)
       const response = await fetch(API_ENDPOINTS.LOGIN, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email,
-          password,
+          email: email,
+          senha: password,
         }),
       });
 
@@ -35,9 +36,8 @@ const LoginPage: React.FC<LoginPageProps> = () => {
       const data = await response.json();
       console.log("Login bem-sucedido:", data);
 
-      // Armazene o token, se aplicável
-      localStorage.setItem("token", data.token);
-      alert("Login realizado com sucesso!");
+      localStorage.setItem("userEmail", email);
+      navigate("/overview");
     } catch (err: any) {
       setError(err.message || "Erro inesperado ao fazer login.");
     }
