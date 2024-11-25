@@ -5,11 +5,11 @@ import jakarta.validation.constraints.NotBlank;
 
 public record BuscaUsuarioDTO(
         @NotBlank
-        String nome,
+        String email,
 
         @NotBlank
         @Email
-        String email
+        String senha
 
 ) {
 }

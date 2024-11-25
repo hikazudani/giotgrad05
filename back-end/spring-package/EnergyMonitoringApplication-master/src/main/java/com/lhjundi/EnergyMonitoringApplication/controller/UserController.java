@@ -32,8 +32,8 @@ public class UserController {
     }
 
     @PostMapping("login")
-    public ResponseEntity buscarPorNomeEEmail(@RequestBody BuscaUsuarioDTO dto) {
-        Optional<Usuario> usuario = repository.findByNomeAndEmail(dto.nome(), dto.email());
+    public ResponseEntity buscarPorEmailESenha(@RequestBody BuscaUsuarioDTO dto) {
+        Optional<Usuario> usuario = repository.findByEmailAndSenha(dto.email(), dto.senha());
         return usuario.map(u -> ResponseEntity.ok(new DetailUserDTO(u)))
                 .orElse(ResponseEntity.notFound().build());
     }
