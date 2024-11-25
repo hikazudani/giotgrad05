@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import InputInfo from "./InputInfo";
 
 interface LoginInputProps {
+  name: string
   label: string;
   placeholder: string;
   type: string;
@@ -11,6 +12,7 @@ interface LoginInputProps {
 }
 
 const LoginInput: React.FC<LoginInputProps> = ({
+  name,
   label,
   placeholder,
   type,
@@ -37,6 +39,7 @@ const LoginInput: React.FC<LoginInputProps> = ({
         <input
           type={type}
           id={id}
+          name={name}
           placeholder={placeholder}
           onChange={onChange}
           className="px-2.5 py-3.5 bg-white rounded-2xl border-b border-solid border-b-zinc-800 max-md:pr-5"
