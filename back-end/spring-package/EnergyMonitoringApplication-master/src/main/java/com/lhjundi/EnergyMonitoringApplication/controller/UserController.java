@@ -1,5 +1,6 @@
 package com.lhjundi.EnergyMonitoringApplication.controller;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import com.lhjundi.EnergyMonitoringApplication.model.user.*;
 import com.lhjundi.EnergyMonitoringApplication.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("usuarios")
 public class UserController {
 
