@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface SidebarProps {
   activePage: string;
@@ -10,14 +11,22 @@ const menuItems = [
   { label: "Sensores", isActive: false, key: "sensores" },
   { label: "Dispositivos", isActive: false, key: "dispositivos" },
   { label: "Configurações", isActive: false, key: "configuracoes" },
-  { label: "Sair", isActive: false, key: "" },
+  { label: "Sair", isActive: false, key: "sair" },
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({ activePage }) => {
+  const navigate = useNavigate();
   const [isVisible, setIsVisible] = useState(true);
 
   const toggleNavbar = () => {
     setIsVisible(!isVisible);
+  };
+
+  const logoff = () => {
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userConsumption");
+    navigate("/"); 
   };
 
   return (
@@ -56,16 +65,29 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage }) => {
                   key={item.key}
                   className="flex flex-col max-w-full rounded-none w-[250px]"
                 >
-                  <NavLink
-                    to={`/${item.key}`}
-                    className={`px-6 py-1.5 rounded-bl-3xl rounded-tl-3xl ${
-                      activePage === item.key
-                        ? "bg-gray-200 text-orange-400"
-                        : "bg-neutral-700"
-                    } max-md:px-5`}
-                  >
-                    {item.label}
-                  </NavLink>
+                  {item.key === "sair" ? (
+                    <button
+                      onClick={logoff}
+                      className={`px-6 py-1.5 rounded-bl-3xl rounded-tl-3xl justify-start self-start text-start${
+                        activePage === item.key
+                          ? "bg-gray-200 text-orange-400"
+                          : "bg-neutral-700"
+                      } max-md:px-5`}
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <NavLink
+                      to={`/${item.key}`}
+                      className={`px-6 py-1.5 rounded-bl-3xl rounded-tl-3xl ${
+                        activePage === item.key
+                          ? "bg-gray-200 text-orange-400"
+                          : "bg-neutral-700"
+                      } max-md:px-5`}
+                    >
+                      {item.label}
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>
