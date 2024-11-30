@@ -5,8 +5,6 @@ WORKDIR /app
 # Copy the dependencies list to the container
 COPY package.json .
 
-RUN npm install recharts
-
 RUN yarn install
 
 # Copy the rest of the files
