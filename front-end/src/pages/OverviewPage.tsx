@@ -5,9 +5,9 @@ import Container from "../components/Container";
 import OverviewCard from "../components/OverviewCard";
 import Button from "../components/Button";
 import ContentLine from "../components/ContentLine";
-import PowerConsumptionChart from "../components/PowerConsumptionChart";
-import CurrentConsumptionChart from "../components/CurrentConsumptionChart";
-import RelativePowerConsumptionChart from "../components/RelativePowerConsumptionChart";
+import PowerConsumptionChart from "../components/charts/PowerConsumptionChart";
+import CurrentConsumptionChart from "../components/charts/CurrentConsumptionChart";
+import RelativePowerConsumptionChart from "../components/charts/RelativePowerConsumptionChart";
 
 interface DeviceData {
   timestamp: string;
