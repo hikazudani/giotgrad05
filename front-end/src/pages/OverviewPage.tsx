@@ -1,9 +1,19 @@
-import React from "react";
+// src/pages/OverviewPage/index.tsx
+import React, { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Container from "../components/Container";
 import OverviewCard from "../components/OverviewCard";
 import Button from "../components/Button";
 import ContentLine from "../components/ContentLine";
+import PowerConsumptionChart from "../components/charts/PowerConsumptionChart";
+import CurrentConsumptionChart from "../components/charts/CurrentConsumptionChart";
+
+interface DeviceData {
+  timestamp: string;
+  device: string;
+  power: number;
+  current: number;
+}
 
 interface OverviewPageProps {
   energyUsage: number;
@@ -14,6 +24,32 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
   energyUsage,
   totalPower,
 }) => {
+  const [data, setData] = useState<DeviceData[]>([]);
+  const wsUrl = "wss://demo.piesocket.com/v3/channel_123?api_key=VCXCEuvhGcBDP7XhiJJUDvR1e1D3eiVjgZ9VRiaV&notify_self";
+
+  // Establish WebSocket connection when the component mounts
+  useEffect(() => {
+    const socket = new WebSocket(wsUrl);
+
+    socket.onmessage = (event) => {
+      const newData = JSON.parse(event.data); // Parse the incoming WebSocket data
+      setData((prevData) => [
+        ...prevData,
+        {
+          timestamp: newData.timestamp,
+          device: newData.device,
+          power: newData.power,
+          current: newData.current,
+        },
+      ]);
+    };
+
+    // Clean up WebSocket connection when the component unmounts
+    return () => {
+      socket.close();
+    };
+  }, []);
+
   return (
     <div className="flex h-full bg-gray-200 max-md:pr-5">
       <Sidebar activePage="overview" />
@@ -35,6 +71,11 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
                 unit="W"
               />
             </ContentLine>
+          </div>
+          {/*Pass the WebSocket data as a prop to each chart component */}
+          <div className="flex flex-col w-full">
+            <PowerConsumptionChart data={data} />
+            <CurrentConsumptionChart data={data} /> 
           </div>
         </div>
       </Container>
