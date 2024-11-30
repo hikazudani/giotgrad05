@@ -1,4 +1,3 @@
-// src/pages/OverviewPage/index.tsx
 import React, { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Container from "../components/Container";
