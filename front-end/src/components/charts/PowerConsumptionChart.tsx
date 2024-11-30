@@ -1,7 +1,7 @@
 import React from "react";
 import {
-  LineChart,
-  Line,
+  AreaChart,
+  Area,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -9,7 +9,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { getColorForDevice } from "../../utils/deviceColors"; // Import the shared function
+import { getColorForDevice } from "../../utils/deviceColors"; // Import the shared color function
 
 interface DeviceData {
   timestamp: string;
@@ -29,23 +29,25 @@ const PowerConsumptionChart: React.FC<PowerConsumptionChartProps> = ({ data }) =
     <div className="chart-container">
       <h2 className="chart-title">Power Consumption Over Time</h2>
       <ResponsiveContainer width="100%" height={400}>
-        <LineChart data={data}>
+        <AreaChart data={data}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="timestamp" />
           <YAxis />
           <Tooltip />
           <Legend />
           {devices.map((device) => (
-            <Line
+            <Area
               key={device}
               type="monotone"
-              dataKey={(entry) => entry.device === device ? entry.power : null}
-              stroke={getColorForDevice(device)}
+              dataKey={(entry) => entry.device === device ? entry.power : 0}
+              stackId="1"  // Stack areas on top of each other
+              stroke={getColorForDevice(device)}  // Use the shared color function
+              fill={getColorForDevice(device)}
               connectNulls={true}
               dot={false}
             />
           ))}
-        </LineChart>
+        </AreaChart>
       </ResponsiveContainer>
     </div>
   );

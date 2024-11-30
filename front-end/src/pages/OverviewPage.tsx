@@ -5,8 +5,9 @@ import Container from "../components/Container";
 import OverviewCard from "../components/OverviewCard";
 import Button from "../components/Button";
 import ContentLine from "../components/ContentLine";
-import PowerConsumptionChart from "../components/charts/PowerConsumptionChart";
-import CurrentConsumptionChart from "../components/charts/CurrentConsumptionChart";
+import PowerConsumptionChart from "../components/PowerConsumptionChart";
+import CurrentConsumptionChart from "../components/CurrentConsumptionChart";
+import RelativePowerConsumptionChart from "../components/RelativePowerConsumptionChart";
 
 interface DeviceData {
   timestamp: string;
@@ -25,7 +26,7 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
   totalPower,
 }) => {
   const [data, setData] = useState<DeviceData[]>([]);
-  const wsUrl = "wss://demo.piesocket.com/v3/channel_123?api_key=VCXCEuvhGcBDP7XhiJJUDvR1e1D3eiVjgZ9VRiaV&notify_self";
+  const wsUrl = "ws://your-websocket-server-url"; // Replace with your WebSocket URL
 
   // Establish WebSocket connection when the component mounts
   useEffect(() => {
@@ -72,10 +73,11 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
               />
             </ContentLine>
           </div>
-          {/*Pass the WebSocket data as a prop to each chart component */}
+          {/* Pass the WebSocket data as a prop to each chart component */}
           <div className="flex flex-col w-full">
-            <PowerConsumptionChart data={data} />
-            <CurrentConsumptionChart data={data} /> 
+            <PowerConsumptionChart data={data} />  {/* Power chart */}
+            <CurrentConsumptionChart data={data} />  {/* Current chart */}
+            <RelativePowerConsumptionChart data={data} />  {/* New relative power chart */}
           </div>
         </div>
       </Container>
