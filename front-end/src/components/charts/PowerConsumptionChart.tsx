@@ -9,6 +9,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import { getColorForDevice } from "../../utils/deviceColors"; // Import the shared function
 
 interface DeviceData {
   timestamp: string;
@@ -17,7 +18,7 @@ interface DeviceData {
 }
 
 interface PowerConsumptionChartProps {
-  data: DeviceData[];  // Data passed as a prop
+  data: DeviceData[];
 }
 
 const PowerConsumptionChart: React.FC<PowerConsumptionChartProps> = ({ data }) => {
@@ -34,7 +35,7 @@ const PowerConsumptionChart: React.FC<PowerConsumptionChartProps> = ({ data }) =
           <YAxis />
           <Tooltip />
           <Legend />
-          {devices.map((device, index) => (
+          {devices.map((device) => (
             <Line
               key={device}
               type="monotone"
@@ -48,17 +49,6 @@ const PowerConsumptionChart: React.FC<PowerConsumptionChartProps> = ({ data }) =
       </ResponsiveContainer>
     </div>
   );
-};
-
-// Helper function to generate unique color for each device
-const getColorForDevice = (device: string) => {
-  const colors = {
-    "Device A": "#8884d8",
-    "Device B": "#82ca9d",
-    "Device C": "#ff7300",
-    // Add more devices and colors as needed
-  };
-  return colors[device] || "#000";  // Default color if not found
 };
 
 export default PowerConsumptionChart;
