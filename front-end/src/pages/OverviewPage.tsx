@@ -1,4 +1,3 @@
-// src/pages/OverviewPage/index.tsx
 import React, { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Container from "../components/Container";
@@ -75,9 +74,9 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
           </div>
           {/* Pass the WebSocket data as a prop to each chart component */}
           <div className="flex flex-col w-full">
-            <PowerConsumptionChart data={data} />  {/* Power chart */}
-            <CurrentConsumptionChart data={data} />  {/* Current chart */}
-            <RelativePowerConsumptionChart data={data} />  {/* New relative power chart */}
+            <PowerConsumptionChart data={data} />
+            <CurrentConsumptionChart data={data} />
+            <RelativePowerConsumptionChart data={data} />
           </div>
         </div>
       </Container>
