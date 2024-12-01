@@ -14,11 +14,12 @@ public class BrokerWebSocketClient {
         this.mqttClientService = mqttClientService;
     }
 
-    // Método que gerencia a comunicação MQTT-WebSocket
     public Mono<Void> startMqttToWebSocket(WebSocketSession session) {
         return session.send(
             mqttClientService.getMessages()
-                .map(session::textMessage) // Transforma mensagens MQTT em mensagens WebSocket
+                .map(message -> {
+                    return session.textMessage(message);
+                })
         );
     }
 }
