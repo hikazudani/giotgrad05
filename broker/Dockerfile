@@ -3,7 +3,7 @@ FROM eclipse-mosquitto:latest
 # Define o diretório de trabalho
 WORKDIR /mosquitto/config
 
-RUN apk update && apk add openssl
+RUN apk update && apk add openssl libwebsockets
 
 # Copia o arquivo de configuração
 COPY mosquitto.conf /mosquitto/config/mosquitto.conf

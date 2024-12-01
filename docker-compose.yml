@@ -46,10 +46,12 @@ services:
     build: ./back-end/spring-package
     ports:
       - 7015:7015
+      - 8015:8015
     env_file:
     - ./back-end/.env
     volumes:
       - ./back-end/.env:/springboot/EnergyMonitoringApplication-master/.env
+      - ./certs:/certs
     # Should build after having database
     depends_on:
       - database
