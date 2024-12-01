@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.EmitterProcessor;
 import reactor.core.publisher.Flux;
 
+import javax.annotation.PostConstruct;
+
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManagerFactory;
@@ -32,6 +34,14 @@ public class MqttClientService implements MqttCallback {
 
     @Value("${mqtt.broker.password}")
     private String password;
+
+    @Value("${mqtt.broker.topic}")
+    private String topic;
+
+    @PostConstruct
+    public void init() throws Exception {
+        connectToBroker(topic);
+    }
 
     // Conecta ao broker MQTT e se inscreve no tópico
     public void connectToBroker(String topic) throws Exception {
@@ -61,12 +71,14 @@ public class MqttClientService implements MqttCallback {
         mqttClient.setCallback(this);
         mqttClient.connect(options);
         mqttClient.subscribe(topic);  // Inscreve-se no tópico MQTT
+        System.out.println("Connected to MQTT broker and subscribed to topic: " + topic);
     }
 
     // Este método será chamado quando uma mensagem for recebida
     @Override
     public void messageArrived(String topic, MqttMessage message) throws Exception {
         String payload = new String(message.getPayload());
+        System.out.println("MQTT message received: " + payload);
         messageProcessor.onNext(payload);  // Envia para o Flux
     }
 
