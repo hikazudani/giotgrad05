@@ -13,7 +13,6 @@ public class WebFluxCorsConfiguration implements WebFluxConfigurer {
         registry.addMapping("/**")
                 .allowedOrigins("http://localhost:7015", "http://andromeda.lasdpc.icmc.usp.br")  // Permite apenas essas origens
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("*")
-                .allowCredentials(true);
+                .allowedHeaders("*");
     }
 }
