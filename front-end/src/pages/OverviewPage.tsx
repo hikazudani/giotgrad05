@@ -20,61 +20,87 @@ interface OverviewPageProps {
   totalPower: number;
 }
 
-const OverviewPage: React.FC<OverviewPageProps> = ({
-  energyUsage,
-  totalPower,
-}) => {
+const OverviewPage: React.FC = () => {
   const [data, setData] = useState<DeviceData[]>([]);
   const wsUrl = "ws://andromeda.lasdpc.icmc.usp.br:7015/ws";
+  const [energyUsage, setEnergyUsage] = useState(0); // Initialize energy usage
+  const [totalPower, setTotalPower] = useState(0); // Initialize total power
 
   useEffect(() => {
-    const socket = new WebSocket(wsUrl);
+    let socket: WebSocket | null = null;
+    let reconnectTimeout: NodeJS.Timeout;
 
-    socket.onmessage = (event) => {
-      const message = JSON.parse(event.data); // Parse the WebSocket message
-      const [device, type] = message.topic.split("/"); // Split the topic to get device and type
-      const timestamp = new Date().toISOString().slice(0, 16);
+    const connectWebSocket = () => {
+      socket = new WebSocket(wsUrl);
 
-      // Update the state with new data
-      setData((prevData) => {
-        // Find existing data for the same device and timestamp
-        const existingData = prevData.find(
-          (d) => d.device === device && d.timestamp === timestamp
-        );
+      socket.onmessage = (event) => {
+        const message = JSON.parse(event.data);
+        const [device, type] = message.topic.split("/");
+        const timestamp = new Date().toISOString().slice(0, 16);
 
-        if (existingData) {
-          // Update the existing data entry
-          return prevData.map((d) =>
-            d === existingData
-              ? {
-                  ...d,
-                  [type]: parseFloat(message.message), // Update either power or current
-                }
-              : d
+        setData((prevData) => {
+          const existingData = prevData.find(
+            (d) => d.device === device && d.timestamp === timestamp
           );
-        }
 
-        // If no matching data, add a new entry
-        return [
-          ...prevData,
-          {
-            timestamp,
-            device,
-            power: type === "potencia" ? parseFloat(message.message) : null,
-            current: type === "corrente" ? parseFloat(message.message) : null,
-          },
-        ];
-      });
+          if (existingData) {
+            return prevData.map((d) =>
+              d === existingData
+                ? {
+                    ...d,
+                    [type]: parseFloat(message.message),
+                  }
+                : d
+            );
+          }
+
+          return [
+            ...prevData,
+            {
+              timestamp,
+              device,
+              power: type === "potencia" ? parseFloat(message.message) : null,
+              current: type === "corrente" ? parseFloat(message.message) : null,
+            },
+          ];
+        });
+      };
+
+      socket.onclose = () => {
+        reconnectTimeout = setTimeout(connectWebSocket, 3000);
+      };
+
+      socket.onerror = () => {
+        if (socket) socket.close();
+      };
     };
 
-    // Clean up WebSocket connection when the component unmounts
+    connectWebSocket();
+
     return () => {
-      socket.close();
+      clearTimeout(reconnectTimeout);
+      if (socket) socket.close();
     };
-  }, []);
+  }, [wsUrl]);
 
+  // Calculate `energyUsage` and `totalPower` whenever `data` changes
   useEffect(() => {
-    console.log("Current device data:", data);
+    if (data.length > 0) {
+      let totalEnergy = 0;
+      let totalPowerSum = 0;
+
+      data.forEach((deviceData) => {
+        if (deviceData.power) {
+          totalPowerSum += deviceData.power;
+
+          // Assuming timestamps are equally spaced, energy can be estimated
+          totalEnergy += deviceData.power * (1 / 60); // 1 minute intervals
+        }
+      });
+
+      setTotalPower(totalPowerSum);
+      setEnergyUsage(totalEnergy);
+    }
   }, [data]);
 
   return (
@@ -88,18 +114,17 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
             </div>
             <ContentLine>
               <OverviewCard
-                value={energyUsage}
+                value={energyUsage.toFixed(2)} // Show two decimal points
                 label="Energia gasta este mês"
                 unit="Wh"
               />
               <OverviewCard
-                value={totalPower}
+                value={totalPower.toFixed(2)} // Show two decimal points
                 label="Total da Potência atual"
                 unit="W"
               />
             </ContentLine>
           </div>
-          {/* Pass the WebSocket data as a prop to each chart component */}
           <div className="flex flex-col w-full">
             <PowerConsumptionChart data={data} />
             <CurrentConsumptionChart data={data} />
