@@ -38,6 +38,11 @@ const OverviewPage: React.FC = () => {
         const [device, type] = message.topic.split("/");
         const timestamp = new Date().toISOString().slice(0, 16);
 
+        // Parse message values
+        const value = parseFloat(message.message);
+        if (isNaN(value)) return; // Ignore invalid data
+
+        // Update the data state
         setData((prevData) => {
           const existingData = prevData.find(
             (d) => d.device === device && d.timestamp === timestamp
@@ -48,26 +53,28 @@ const OverviewPage: React.FC = () => {
               d === existingData
                 ? {
                     ...d,
-                    [type]: parseFloat(message.message),
+                    // Only update the corresponding field based on the message type
+                    [type === "potencia" ? "power" : "current"]: value,
                   }
                 : d
             );
           }
 
+          // If the device and timestamp combination doesn't exist, add it
           return [
             ...prevData,
             {
               timestamp,
               device,
-              power: type === "potencia" ? parseFloat(message.message) : null,
-              current: type === "corrente" ? parseFloat(message.message) : null,
+              power: type === "potencia" ? value : null,
+              current: type === "corrente" ? value : null,
             },
           ];
         });
       };
 
       socket.onclose = () => {
-        reconnectTimeout = setTimeout(connectWebSocket, 3000);
+        reconnectTimeout = setTimeout(connectWebSocket, 5000);
       };
 
       socket.onerror = () => {
@@ -90,17 +97,21 @@ const OverviewPage: React.FC = () => {
       let totalPowerSum = 0;
 
       data.forEach((deviceData) => {
-        if (deviceData.power) {
+        if (deviceData.power && !isNaN(deviceData.power)) {
           totalPowerSum += deviceData.power;
 
           // Assuming timestamps are equally spaced, energy can be estimated
-          totalEnergy += deviceData.power * (1 / 60); // 1 minute intervals
+          totalEnergy += deviceData.power * (1 / 60); // Example: 1 minute intervals
         }
       });
 
       setTotalPower(totalPowerSum);
       setEnergyUsage(totalEnergy);
     }
+  }, [data]);
+
+  useEffect(() => {
+    console.log("Current device data:", data);
   }, [data]);
 
   return (
