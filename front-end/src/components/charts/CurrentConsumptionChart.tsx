@@ -35,6 +35,7 @@ const CurrentConsumptionChart: React.FC<CurrentConsumptionChartProps> = ({ data 
                  label={{
                   value: "Time (YYYY/MM/DDTHH:mm)",
                   position: "insideBottom",
+                  textAnchor: "end",
                   offset:-4,
                  }}
           />

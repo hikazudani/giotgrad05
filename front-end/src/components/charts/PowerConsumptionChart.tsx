@@ -36,6 +36,7 @@ const PowerConsumptionChart: React.FC<PowerConsumptionChartProps> = ({ data }) =
                   value: "Time (YYYY/MM/DDTHH:mm)",
                   position: "insideBottom",
                   offset:-4,
+                  textAnchor: "end",
                  }}
           />
           <YAxis 
