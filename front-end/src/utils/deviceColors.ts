@@ -8,6 +8,6 @@ export const getColorForDevice = (device: string): string => {
       // Add more devices and colors as needed
     };
   
-    return colors[device] || "#000"; // Default color if device is not found
+    return colors[device] || "#FB923C"; // Default color if device is not found
   };
   

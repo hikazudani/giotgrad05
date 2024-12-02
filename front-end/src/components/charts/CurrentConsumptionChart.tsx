@@ -1,4 +1,3 @@
-// src/components/CurrentConsumptionChart/index.tsx
 import React from "react";
 import {
   AreaChart,
@@ -28,12 +27,24 @@ const CurrentConsumptionChart: React.FC<CurrentConsumptionChartProps> = ({ data 
 
   return (
     <div className="chart-container">
-      <h2 className="chart-title">Current Consumption Over Time</h2>
+      <h2 className="chart-title">Consumo de Corrente no Tempo</h2>
       <ResponsiveContainer width="100%" height={400}>
         <AreaChart data={data}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="timestamp" />
-          <YAxis />
+          <XAxis dataKey="timestamp"
+                 label={{
+                  value: "Time (YYYY/MM/DDTHH:mm)",
+                  position: "insideBottom",
+                  offset:-4,
+                 }}
+          />
+          <YAxis 
+              label={{
+                value:"Corrente (A)",
+                angle: -90,
+                position: "insideLeft",
+              }}
+          />
           <Tooltip />
           <Legend />
           {devices.map((device) => (
@@ -41,6 +52,7 @@ const CurrentConsumptionChart: React.FC<CurrentConsumptionChartProps> = ({ data 
               key={device}
               type="monotone"
               dataKey={(entry) => entry.device === device ? entry.current : 0}
+              name={device}
               stackId="1"  // Stack areas on top of each other
               stroke={getColorForDevice(device)}  // Use the shared color function
               fill={getColorForDevice(device)}

@@ -27,12 +27,24 @@ const PowerConsumptionChart: React.FC<PowerConsumptionChartProps> = ({ data }) =
 
   return (
     <div className="chart-container">
-      <h2 className="chart-title">Power Consumption Over Time</h2>
+      <h2 className="chart-title">Consumo de Potência no Tempo</h2>
       <ResponsiveContainer width="100%" height={400}>
         <AreaChart data={data}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="timestamp" />
-          <YAxis />
+          <XAxis dataKey="timestamp"
+                 label={{
+                  value: "Time (YYYY/MM/DDTHH:mm)",
+                  position: "insideBottom",
+                  offset:-4,
+                 }}
+          />
+          <YAxis 
+              label={{
+                value:"Potência (W)",
+                angle: -90,
+                position: "insideLeft",
+              }}
+          />
           <Tooltip />
           <Legend />
           {devices.map((device) => (
@@ -40,6 +52,7 @@ const PowerConsumptionChart: React.FC<PowerConsumptionChartProps> = ({ data }) =
               key={device}
               type="monotone"
               dataKey={(entry) => entry.device === device ? entry.power : 0}
+              name={device}
               stackId="1"  // Stack areas on top of each other
               stroke={getColorForDevice(device)}  // Use the shared color function
               fill={getColorForDevice(device)}

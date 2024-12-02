@@ -11,8 +11,8 @@ import RelativePowerConsumptionChart from "../components/charts/RelativePowerCon
 interface DeviceData {
   timestamp: string;
   device: string;
-  power: number;
-  current: number;
+  power: number | null;
+  current: number | null;
 }
 
 interface OverviewPageProps {
@@ -25,23 +25,46 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
   totalPower,
 }) => {
   const [data, setData] = useState<DeviceData[]>([]);
-  const wsUrl = "ws://your-websocket-server-url"; // Replace with your WebSocket URL
+  const wsUrl = "ws://andromeda.lasdpc.icmc.usp.br:7015/ws";
 
-  // Establish WebSocket connection when the component mounts
   useEffect(() => {
     const socket = new WebSocket(wsUrl);
 
     socket.onmessage = (event) => {
-      const newData = JSON.parse(event.data); // Parse the incoming WebSocket data
-      setData((prevData) => [
-        ...prevData,
-        {
-          timestamp: newData.timestamp,
-          device: newData.device,
-          power: newData.power,
-          current: newData.current,
-        },
-      ]);
+      const message = JSON.parse(event.data); // Parse the WebSocket message
+      const [device, type] = message.topic.split("/"); // Split the topic to get device and type
+      const timestamp = new Date().toISOString().slice(0, 16);
+
+      // Update the state with new data
+      setData((prevData) => {
+        // Find existing data for the same device and timestamp
+        const existingData = prevData.find(
+          (d) => d.device === device && d.timestamp === timestamp
+        );
+
+        if (existingData) {
+          // Update the existing data entry
+          return prevData.map((d) =>
+            d === existingData
+              ? {
+                  ...d,
+                  [type]: parseFloat(message.message), // Update either power or current
+                }
+              : d
+          );
+        }
+
+        // If no matching data, add a new entry
+        return [
+          ...prevData,
+          {
+            timestamp,
+            device,
+            power: type === "potencia" ? parseFloat(message.message) : null,
+            current: type === "corrente" ? parseFloat(message.message) : null,
+          },
+        ];
+      });
     };
 
     // Clean up WebSocket connection when the component unmounts
@@ -49,6 +72,10 @@ const OverviewPage: React.FC<OverviewPageProps> = ({
       socket.close();
     };
   }, []);
+
+  useEffect(() => {
+    console.log("Current device data:", data);
+  }, [data]);
 
   return (
     <div className="flex h-full bg-gray-200 max-md:pr-5">

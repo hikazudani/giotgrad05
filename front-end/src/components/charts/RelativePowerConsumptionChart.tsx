@@ -41,18 +41,25 @@ const RelativePowerConsumptionChart: React.FC<RelativePowerConsumptionChartProps
 
   return (
     <div className="chart-container">
-      <h2 className="chart-title">Relative Power Consumption</h2>
+      <h2 className="chart-title">Consumo de Potência Relativo por Dispositivo</h2>
       <ResponsiveContainer width="100%" height={400}>
         <BarChart data={processedData}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="device" />
-          <YAxis />
+          <XAxis dataKey="device"/>
+          <YAxis 
+              label={{
+                value:"Potência/Total Gasta (%)",
+                angle: -90,
+                position: "insideLeft",
+              }}
+          />
           <Tooltip />
           <Legend />
           {devices.map((device) => (
             <Bar
               key={device}
               dataKey="powerPercentage"
+              name={device}
               stackId="a"
               fill={getColorForDevice(device)}
               label={{ position: "top" }}
