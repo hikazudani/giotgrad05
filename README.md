@@ -53,7 +53,7 @@ Seguindo a imagem, será preciso conectar 3 cabos jumper na ESP:
 
 ![sistema-implantado](https://github.com/user-attachments/assets/59462497-057c-45c1-9253-41e9b512fb19)
 
-Após configurar o circuito ligue a ESP32 a energia, e caso a ESP32 não esteja com o código necessário para rodar o sistema, veja o tutorial (aqui)[https://github.com/ICMC-SSC0952-2024/giotgrad05/blob/main/esp/README.md]
+Após configurar o circuito ligue a ESP32 a energia, e caso a ESP32 não esteja com o código necessário para rodar o sistema, veja o tutorial [aqui](https://github.com/ICMC-SSC0952-2024/giotgrad05/blob/main/esp/README.md)
 
 <br/>
 
